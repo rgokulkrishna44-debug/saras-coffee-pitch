@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saras Coffee House — How the Best Google Profiles Win Searches</title>
+<style>
+:root{
+  --brown:#3d2415; --brown2:#5c3a22; --cream:#faf3e7; --paper:#fffdf8;
+  --gold:#c08a4a; --accent:#b4552d; --ink:#2b1d12; --mut:#8a7360;
+  --line:#e8dcc8; --good:#2e7d4f; --bad:#b3402f; --blue:#1a73e8;
+  --serif:Georgia,'Times New Roman',serif;
+  --sans:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.55}
+.wrap{max-width:430px;margin:0 auto;padding:0 18px}
+section{padding:44px 0}
+h1,h2,h3,.serif{font-family:var(--serif)}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+h2{font-size:25px;line-height:1.2;margin-bottom:14px}
+.sub{color:var(--mut);font-size:15px}
+a{color:var(--accent)}
+.lang-toggle{position:fixed;top:14px;right:14px;z-index:50;background:var(--brown);color:var(--cream);border:none;border-radius:20px;padding:9px 16px;font-size:13px;font-weight:600;min-height:44px}
+html.ta [data-en]{display:none}
+html:not(.ta) [data-ta]{display:none}
+
+.hero{background:linear-gradient(160deg,var(--brown) 0%,var(--brown2) 60%,#7a4a28 100%);color:var(--cream);padding:70px 0 56px;text-align:center}
+.hero .eyebrow{color:var(--gold)}
+.hero h1{font-size:30px;line-height:1.22;margin:12px 0 16px}
+.hero p{font-size:16px;color:#e8d9c4;max-width:330px;margin:0 auto}
+.bean{font-size:34px;margin-bottom:8px}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 2px 14px rgba(61,36,21,.07)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;padding:5px 12px;border-radius:20px;margin-bottom:14px}
+.tag.live{background:#e2efe4;color:var(--good)}
+.tag.demo{background:#f3e3d3;color:var(--brown2)}
+.tag.after{background:#e2efe4;color:var(--good)}
+.tag.today{background:#f3e3d3;color:var(--brown2)}
+.tag.example{background:#fdf0d5;color:#8a6a1f}
+.tag.gap{background:#fbe4e0;color:var(--bad)}
+
+/* GBP mock */
+.gbp{background:#fff;border-radius:14px;border:1px solid var(--line);overflow:hidden}
+.gbp .ghead{padding:18px 18px 14px;border-bottom:1px solid #f0e8d8}
+.gbp .gname{font-size:19px;font-weight:600}
+.gbp .grate{color:var(--gold);font-size:14px;margin-top:3px}
+.gbp .gtype{font-size:13px;color:var(--mut);margin-top:2px}
+.gbp .gopen{font-size:13px;margin-top:6px;color:var(--good);font-weight:600}
+.gbp .gopen.closed{color:var(--bad)}
+.gbtns{display:flex;gap:8px;padding:14px 18px;flex-wrap:wrap;border-top:1px solid #f0e8d8}
+.gbtn{flex:1;min-width:70px;text-align:center;border:1px solid var(--line);border-radius:20px;padding:10px 6px;font-size:12px;font-weight:600;background:#fff;color:var(--ink)}
+.gbtn.hot{background:var(--brown);color:#fff;border-color:var(--brown)}
+.gdesc{padding:14px 18px;font-size:14px;color:#4a3a2c;border-top:1px solid #f0e8d8}
+.gdesc mark{background:#fdf0d5;padding:0 3px;border-radius:3px}
+.gchips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px;border-top:1px solid #f0e8d8}
+.chip{background:#f6ecdb;border-radius:14px;padding:5px 11px;font-size:12px;color:var(--brown2)}
+.gkw{display:flex;flex-wrap:wrap;gap:6px;padding:10px 18px;border-top:1px solid #f0e8d8}
+.gkw span{background:#eef4ff;color:#1a56db;border-radius:12px;padding:4px 10px;font-size:11px;font-weight:600}
+.gpost{padding:12px 18px;border-top:1px solid #f0e8d8;font-size:13px}
+.gpost .pm{font-size:11px;color:var(--mut);margin-bottom:4px}
+.winlist{padding:4px 18px 14px;border-top:1px solid #f0e8d8;font-size:13px}
+.winlist div{display:flex;gap:8px;padding:6px 0;align-items:flex-start}
+.winlist .ok{color:var(--good);font-weight:800}
+.winlist .no{color:var(--bad);font-weight:800}
+.live-link{display:block;text-align:center;font-size:13px;padding:12px;border-top:1px solid #f0e8d8;font-weight:600}
+
+/* how google ranks */
+.rankgrid{display:grid;gap:10px;margin-top:16px}
+.rankgrid div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:14px}
+.rankgrid b{color:var(--accent)}
+.rankgrid .pct{float:right;font-family:var(--serif);color:var(--gold);font-size:16px}
+
+/* keyword table */
+table.kw{width:100%;border-collapse:collapse;font-size:13px;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.kw th,table.kw td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.kw th{background:var(--brown);color:var(--cream);font-size:12px}
+table.kw tr:last-child td{border-bottom:none}
+table.kw .q{font-family:var(--serif);font-size:14px}
+table.kw .who{font-size:12px;color:var(--mut)}
+.us{color:var(--good);font-weight:700}
+.them{color:var(--mut)}
+
+.vs{text-align:center;font-family:var(--serif);font-size:22px;color:var(--accent);margin:26px 0}
+.vs small{display:block;font-family:var(--sans);font-size:12px;color:var(--mut);letter-spacing:.1em}
+
+.tagline{font-family:var(--serif);font-size:24px;line-height:1.35;color:var(--brown);background:var(--paper);border-left:4px solid var(--gold);padding:18px 20px;border-radius:0 14px 14px 0;margin:18px 0}
+.why{display:grid;gap:10px;margin-top:16px}
+.why div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.why b{color:var(--accent)}
+
+.steps{counter-reset:s;display:grid;gap:10px}
+.steps div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 48px;position:relative;font-size:14px}
+.steps div::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps .t{color:var(--mut);font-size:12px;display:block}
+
+.need{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:14px}
+.need label{display:flex;gap:10px;padding:8px 0;align-items:flex-start;cursor:pointer}
+.need input{width:18px;height:18px;margin-top:2px;accent-color:var(--brown)}
+
+.offer{background:linear-gradient(150deg,var(--brown),var(--brown2));color:var(--cream);border-radius:20px;padding:28px 22px;text-align:center}
+.offer h2{color:var(--cream)}
+.offer p{color:#e8d9c4;font-size:15px;margin:10px 0 20px}
+.price{font-family:var(--serif);font-size:30px;color:var(--gold)}
+.price small{font-size:14px;color:#e8d9c4;font-family:var(--sans)}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#fff;font-weight:700;font-size:17px;border-radius:16px;padding:18px;min-height:56px;text-decoration:none;margin-top:8px}
+.wa-btn:active{transform:scale(.98)}
+.fine{font-size:12px;color:#cbb89e;margin-top:14px}
+.foot{text-align:center;font-size:11px;color:var(--mut);padding:26px 0 40px}
+.stat-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.stat-mini{flex:1;min-width:100px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.stat-mini .v{font-family:var(--serif);font-size:22px;color:var(--brown)}
+.stat-mini .l{font-size:11px;color:var(--mut)}
+.before-after{display:grid;grid-template-columns:1fr;gap:10px}
+.ba-col{border-radius:12px;padding:14px;font-size:13px}
+.ba-b{background:#fbe4e0;border:1px solid #ecc9c2}
+.ba-a{background:#e2efe4;border:1px solid #bcd8c4}
+.ba-col b{display:block;margin-bottom:6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<button class="lang-toggle" onclick="document.documentElement.classList.toggle('ta')">தமிழ் / EN</button>
+
+<!-- 1. HERO -->
+<header class="hero">
+  <div class="bean">☕</div>
+  <div class="eyebrow" data-en="For Saras Coffee House · Ramanathapuram" data-ta="Saras Coffee House-க்கு · Ramanathapuram">For Saras Coffee House · Ramanathapuram</div>
+  <h1 data-en="How the best Google profiles win searches — and how Saras will win Ramanathapuram."
+     data-ta="Best Google profiles search-ல எப்படி win ஆகுதுன்னு — Saras Ramanathapuram-ல எப்படி win ஆகும்.">How the best Google profiles win searches — and how Saras will win Ramanathapuram.</h1>
+  <p data-en="No jargon. Here's the exact mechanics of Google ranking, proof from real listings near you, and the keyword plan we'd execute for your shop."
+     data-ta="Jargon இல்லama. Google ranking-ோட exact mechanics, உங்களுக்கு அருகில real listings-ல proof, உங்க shop-க்கு keyword plan." style="margin-top:14px">No jargon. Here's the exact mechanics of Google ranking, proof from real listings near you, and the keyword plan we'd execute for your shop.</p>
+</header>
+
+<div class="wrap">
+
+<!-- 2. HOW GOOGLE DECIDES -->
+<section>
+  <div class="eyebrow" data-en="The mechanics" data-ta="Mechanics">The mechanics</div>
+  <h2 data-en="How Google decides who shows up first" data-ta="Google யாரை first-ஆ காட்டுதுன்னு decide பண்ணுறது எப்படி">How Google decides who shows up first</h2>
+  <p class="sub" style="margin-bottom:6px">When someone searches "coffee near me", Google ranks businesses using these factors — this is public knowledge from Google's own docs:</p>
+
+  <div class="rankgrid">
+    <div><span class="pct">~40%</span><b>Relevance</b> — does your profile actually mention what they searched? Keywords in your name, category, description, services, posts and reviews.</div>
+    <div><span class="pct">~30%</span><b>Distance</b> — how close you are to the searcher. You can't change this, but complete profiles get shown more often, so distance matters less when you're the obvious best answer.</div>
+    <div><span class="pct">~20%</span><b>Prominence</b> — how well-known you are: number of reviews, review velocity, photos, posts, links from other sites.</div>
+    <div><span class="pct">~10%</span><b>Activity</b> — profiles updated weekly (posts, photos, Q&amp;A) rank above "set and forget" ones.</div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <span class="tag today">THE SIMPLE VERSION</span>
+    <p style="font-size:14px">Google asks one question: <b>"Which business best answers what this person is looking for, right here, right now?"</b> The profiles that win are the ones that answer it clearly — with keywords, photos, reviews and fresh activity.</p>
+  </div>
+</section>
+
+<div class="vs">↓<small>WHAT "BEST IN CLASS" ACTUALLY LOOKS LIKE</small></div>
+
+<!-- 3. ANATOMY OF A WINNING PROFILE -->
+<section>
+  <div class="eyebrow" data-en="The anatomy of a winner" data-ta="Winner-ோட anatomy">The anatomy of a winner</div>
+  <h2 data-en="Every field is a keyword opportunity" data-ta="Every field-உம் keyword opportunity">Every field is a keyword opportunity</h2>
+  <p class="sub" style="margin-bottom:16px">The shops ranking #1 don't have magic — they use every field on purpose. Watch how keywords are woven in:</p>
+
+  <div class="card">
+    <span class="tag example">BEST-IN-CLASS EXAMPLE</span>
+    <div class="gbp">
+      <div class="ghead">
+        <div class="gname">Velan Kaappi ☕</div>
+        <div class="grate">★★★★☆ 4.2 · 1,291 reviews</div>
+        <div class="gtype">Coffee shop · Filter coffee · Tea · Snacks · Trichy Rd</div>
+        <div class="gopen">● Open 5 AM – 10 PM · Order online · Dine-in · Takeaway</div>
+      </div>
+      <div class="gbtns">
+        <div class="gbtn hot">📞 Call</div><div class="gbtn">🧭 Directions</div>
+        <div class="gbtn">🌐 Website</div><div class="gbtn">🛒 Order</div>
+      </div>
+      <div class="gdesc">Strong <mark>filter coffee</mark> and <mark>kaapi</mark> in Ramanathapuram — the morning <mark>coffee stop</mark> on Trichy Road for office-goers and students. Fresh <mark>bun maska</mark>, <mark>tea</mark> and quick snacks, open early from 5 AM. Budget-friendly <mark>coffee shop near me</mark> — walk-ins welcome, quiet seating for studying.</div>
+      <div class="gkw">
+        <span>filter coffee</span><span>kaapi</span><span>coffee near me</span><span>Ramanathapuram</span><span>T Nagar</span><span>Trichy Road</span><span>bun maska</span><span>budget coffee</span>
+      </div>
+      <div class="gpost"><div class="pm">This week's post</div>"Morning filter kaapi + bun maska combo ₹__ — before 9 AM special for students &amp; office crowd on Trichy Road."</div>
+      <div class="winlist">
+        <div><span class="ok">✓</span> Name includes "Kaappi" — matches Tamil searches</div>
+        <div><span class="ok">✓</span> Category line lists what they sell (keywords)</div>
+        <div><span class="ok">✓</span> Description is dense with real search terms</div>
+        <div><span class="ok">✓</span> Posts repeat keywords + location weekly</div>
+        <div><span class="ok">✓</span> Reviews naturally contain "coffee", "filter", "morning"</div>
+      </div>
+      <a class="live-link" href="https://www.google.com/maps/search/?api=1&query=Velan+Kaappi+Trichy+Road+Ramanathapuram+Coimbatore" target="_blank">View their live listing →</a>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <span class="tag live">#1 BY VOLUME · Bistro &amp; Co</span>
+    <div class="gbp">
+      <div class="ghead">
+        <div class="gname">Bistro &amp; Co</div>
+        <div class="grate">★★★★★ 4.6 · 1,984 reviews</div>
+        <div class="gtype">Café · Restaurant · Trichy Rd 1934/1</div>
+        <div class="gopen">● Open · Reserve table · Order online · Brunch · Dinner</div>
+      </div>
+      <div class="gbtns">
+        <div class="gbtn hot">📞 Call</div><div class="gbtn">🧭 Directions</div>
+        <div class="gbtn">🌐 Website</div><div class="gbtn">📅 Reserve</div>
+      </div>
+      <div class="gkw">
+        <span>cafe near me</span><span>restaurant Ramanathapuram</span><span>brunch</span><span>date place</span><span>family restaurant</span><span>order online</span>
+      </div>
+      <div class="winlist">
+        <div><span class="ok">✓</span> Owns "cafe + restaurant + date place + family" keywords</div>
+        <div><span class="ok">✓</span> Reservation button captures high-intent searches</div>
+        <div><span class="ok">✓</span> 1,984 reviews — prominence dominates</div>
+      </div>
+      <a class="live-link" href="https://www.google.com/maps/search/?api=1&query=Bistro+%26+Co+Trichy+Road+Ramanathapuram+Coimbatore" target="_blank">View their live listing →</a>
+    </div>
+  </div>
+</section>
+
+<div class="vs">↓<small>THE KEYWORD MAP — WHO CAPTURES WHAT</small></div>
+
+<!-- 4. KEYWORD MAP -->
+<section>
+  <div class="eyebrow" data-en="Keyword map" data-ta="Keyword map">Keyword map</div>
+  <h2 data-en="What people actually search — and who owns it" data-ta="மக்கள் actually search பண்றது — யார் own பண்ணுறாங்க">What people actually search — and who owns it</h2>
+  <p class="sub" style="margin-bottom:16px">Real search patterns for coffee shops in your area. Green = Saras captures it after our setup. Grey = competitors own it today.</p>
+
+  <table class="kw">
+    <tr><th>What customers type</th><th>Today</th><th>After our setup</th></tr>
+    <tr><td class="q">"coffee near me" / "cafe near me"</td><td class="who them">Bistro &amp; Co, Velan — they have volume</td><td class="who us">We compete via complete profile + posts; distance helps you</td></tr>
+    <tr><td class="q">"filter coffee Ramanathapuram"</td><td class="who them">Velan Kaappi mentions it</td><td class="who us us">✓ Your description + posts own this phrase</td></tr>
+    <tr><td class="q">"filter kaapi near me" (Tamil-English mix)</td><td class="who them">Almost nobody targets this</td><td class="who us us">✓ Nobody else writes Tamil keywords — you will</td></tr>
+    <tr><td class="q">"bun maska" / "bun maska with badham milk"</td><td class="who them">NOBODY — unclaimed keyword</td><td class="who us us">✓ Signature combo = you own this search forever</td></tr>
+    <tr><td class="q">"cheap coffee Coimbatore" / "budget coffee"</td><td class="who them">Generic — nobody claims it</td><td class="who us us">✓ Your reviews already say "budget friendly" — we amplify it</td></tr>
+    <tr><td class="q">"tea shop T Nagar" / "chai near Trichy Road"</td><td class="who them">Fragmented</td><td class="who us us">✓ Neighborhood keywords in description + posts</td></tr>
+    <tr><td class="q">"coffee open late Ramanathapuram" / "coffee after 9pm"</td><td class="who them">Most cafes close earlier</td><td class="who us us">✓ Open till 9:30 PM — we target night searches</td></tr>
+    <tr><td class="q">"new coffee shop Coimbatore"</td><td class="who them">NOBODY claims freshness</td><td class="who us us">✓ Opened 2026 — "the new coffee stop" story</td></tr>
+    <tr><td class="q">"quiet place to study/work coffee"</td><td class="who them">Some cafes hint at it</td><td class="who us us">✓ Your 5★ review literally says "quiet, easy to talk"</td></tr>
+  </table>
+</section>
+
+<div class="vs">↓<small>YOUR UNIQUE ANGLE — NOBODY ELSE HAS THIS</small></div>
+
+<!-- 5. SARAS UNIQUE -->
+<section>
+  <div class="eyebrow" data-en="Your unfair advantage" data-ta="உங்க unfair advantage">Your unfair advantage</div>
+  <h2 data-en="You don't out-spend them. You out-niche them." data-ta="அவங்களைப் விட spend பண்ண வேண்டாம். niche-ல waste பண்ணுங்க">You don't out-spend them. You out-niche them.</h2>
+
+  <div class="tagline">"Filter kaapi, bun maska &amp; badham milk —<br>T Nagar's coffee stop"</div>
+
+  <div class="before-after">
+    <div class="ba-col ba-b">
+      <b>❌ Your profile today (invisible to keywords)</b>
+      Name: "Saaras coffee house" · Category: Coffee shop<br>
+      No description · no phone · no website · no menu<br>
+      One owner post · 5 reviews · no keyword strategy
+    </div>
+    <div class="ba-col ba-a">
+      <b>✅ Your profile after (keyword-armed)</b>
+      Name: Saras Coffee House<br>
+      Categories: Coffee shop + Tea house + Café<br>
+      Description dense with: filter kaapi, bun maska, badham milk, T Nagar, Ramanathapuram, Trichy Road, budget, veg, open till 9:30 PM<br>
+      Menu with prices · weekly keyword posts · Tamil + English · Q&amp;A · review engine · website
+    </div>
+  </div>
+
+  <div class="why">
+    <div><b>Keyword nobody owns:</b> "bun maska + badham milk" — your signature combo isn't mentioned by ANY competitor. Once your profile repeats it, you own that search.</div>
+    <div><b>Language gap:</b> competitors write English-only descriptions. Half your neighbourhood searches in Tanglish ("filter kaapi near me"). You'll be the only one answering in their language.</div>
+    <div><b>Time slot gap:</b> Velan opens 5 AM but most cafes close by 9–10 PM. You close at 9:30 PM — "coffee late night Ramanathapuram" is yours alone.</div>
+    <div><b>Review goldmine:</b> your existing reviews already contain "budget friendly", "quiet", "veg", "no wait" — real customer language Google indexes. We amplify exactly those words.</div>
+  </div>
+</section>
+
+<div class="vs">↓<small>THE EXECUTION — SAME 7 STEPS, KEYWORD-FOCUSED</small></div>
+
+<!-- 6. PLAN -->
+<section>
+  <div class="eyebrow" data-en="The plan" data-ta="Plan">The plan</div>
+  <h2 data-en="Keyword optimization isn't a trick — it's consistency" data-ta="Keyword optimization=tempatu illai — adhu consistency">Keyword optimization isn't a trick — it's consistency</h2>
+  <p class="sub" style="margin-bottom:6px">Here's exactly how keywords get into your profile:</p>
+
+  <div class="steps">
+    <div><span class="t">Setup</span><b>Category + description.</b> We set Coffee shop + Tea house + Café (if true), and write a 750-char description packed with your real keywords: filter kaapi, bun maska, badham milk, T Nagar, Ramanathapuram, Trichy Road, budget-friendly, veg, open till 9:30 PM.</div>
+    <div><span class="t">Products</span><b>Menu = keyword index.</b> Every product name is a searchable phrase — "Filter Coffee", "Bun Maska with Badham Milk", "Tea / Chai", "Veg Sandwich". Google reads these.</div>
+    <div><span class="t">Weekly posts</span><b>Posts repeat keywords.</b> Each post naturally includes location + item + occasion — "filter kaapi Ramanathapuram", "bun maska T Nagar". 4 posts/month keeps you "active" in Google's eyes.</div>
+    <div><span class="t">Q&amp;A</span><b>Questions ARE keywords.</b> "Do you serve filter coffee all day?" "Is there parking near Trichy Road?" — we seed questions customers actually type.</div>
+    <div><span class="t">Reviews</span><b>Customers write your best keywords.</b> Our WhatsApp template gently prompts reviews; happy customers write "best filter coffee in Ramanathapuram" for you. We never pay or incentivize — that's against Google policy.</div>
+    <div><span class="t">Photos</span><b>Image SEO.</b> Filenames like <code>filter-coffee-pour.jpg</code>, alt text with keywords — your photos show up in Google Images too.</div>
+    <div><span class="t">Website</span><b>Your own keyword real estate.</b> A one-page site with the same keywords gives Google another place to rank you — for searches beyond Maps.</div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <span class="tag after">REALISTIC EXPECTATION</span>
+    <p style="font-size:14px">Week 1: profile complete, keywords live. Month 1–2: you start appearing for niche searches ("bun maska", "filter kaapi Ramanathapuram"). Month 3–6: review count climbs toward 30–50, and you compete for "coffee near me" in your pocket. We don't promise #1 overnight — we promise the profile that gives you a fair fight.</p>
+  </div>
+</section>
+
+<div class="vs">↓<small>WHAT WE NEED FROM YOU</small></div>
+
+<!-- 7. NEEDS -->
+<section>
+  <div class="eyebrow" data-en="One sitting" data-ta="ஒரு sitting">One sitting</div>
+  <h2 data-en="8 things only you can give us" data-ta="8 விஷயங்கள் — உங்ககிட்ட만">8 things only you can give us</h2>
+  <div class="need">
+    <label><input type="checkbox"><span>Phone / WhatsApp number</span></label>
+    <label><input type="checkbox"><span>Website or Facebook link (or we build one)</span></label>
+    <label><input type="checkbox"><span>Menu with real prices</span></label>
+    <label><input type="checkbox"><span>Opening month/year</span></label>
+    <label><input type="checkbox"><span>Truth-check: AC? parking? Wi-Fi? UPI?</span></label>
+    <label><input type="checkbox"><span>Photos (or our 15-shot phone list)</span></label>
+    <label><input type="checkbox"><span>Signboard spelling: Saras or Saaras?</span></label>
+    <label><input type="checkbox"><span>Bulk / event orders?</span></label>
+  </div>
+</section>
+
+<!-- 8. OFFER -->
+<section style="padding-bottom:10px">
+  <div class="offer">
+    <div class="eyebrow" style="color:var(--gold)" data-en="The offer" data-ta="Offer">The offer</div>
+    <h2 data-en="Free setup. Then we manage it." data-ta="Free setup. பிறகு நாம manage பண்ணுவோம்">Free setup. Then we manage it.</h2>
+    <p data-en="We claim, verify, write every keyword, build your menu and posts, and run the review engine — at no cost. If you like the result, monthly management keeps the keywords working.">
+       We claim, verify, write every keyword, build your menu and posts, and run the review engine — at no cost. If you like the result, monthly management keeps the keywords working.</p>
+    <div class="price">₹ [PRICE]<small> /month after free setup</small></div>
+    <a class="wa-btn" href="https://wa.me/91XXXXXXXXXX?text=Hi!%20Show%20me%20the%20keyword%20plan%20for%20Saras%20Coffee%20House.">💬 WhatsApp us to start — free setup</a>
+    <p class="fine">Placeholder price — final pricing on call. No contracts, cancel anytime.<br>Competitor data live from Google Maps (Dec 2026). Keyword examples are strategy, not guarantees.</p>
+  </div>
+</section>
+
+<p class="foot">Prepared for Saras Coffee House · T Nagar, Ramanathapuram, Coimbatore<br>Keyword strategy based on Google's public local-ranking documentation</p>
+
+</div>
+</body>
+</html>

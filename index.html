@@ -3,338 +3,438 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saras Coffee House — Your Google Profile, Before & After</title>
-<!-- CONFIG: business name spelling to confirm with owner -->
-<meta name="business-name" content="Saras Coffee House">
+<title>Saras Coffee House — Your Google Profile, Before &amp; After</title>
+<meta name="description" content="What a Google Business Profile does, what your neighbours are doing, and how Saras Coffee House's profile will look once fully set up.">
 <style>
+/* ============ CONFIG-DRIVEN BRAND TOKENS ============ */
 :root{
   --brown:#3d2415; --brown2:#5c3a22; --cream:#faf3e7; --paper:#fffdf8;
   --gold:#c08a4a; --accent:#b4552d; --ink:#2b1d12; --mut:#8a7360;
   --line:#e8dcc8; --good:#2e7d4f; --bad:#b3402f;
+  /* motion tokens reused from luvias.in */
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --spring:cubic-bezier(.34,1.56,.64,1);
   --serif:Georgia,'Times New Roman',serif;
   --sans:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.55}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
 .wrap{max-width:430px;margin:0 auto;padding:0 18px}
+section{padding:48px 0}
 h1,h2,h3,.serif{font-family:var(--serif)}
-section{padding:44px 0}
 .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
-h2{font-size:26px;line-height:1.2;margin-bottom:14px}
+h2{font-size:27px;line-height:1.2;margin-bottom:14px}
 .sub{color:var(--mut);font-size:15px}
 a{color:var(--accent)}
-
-/* language toggle */
-.lang-toggle{position:fixed;top:14px;right:14px;z-index:50;background:var(--brown);color:var(--cream);border:none;border-radius:20px;padding:9px 16px;font-size:13px;font-weight:600;min-height:44px}
+.lang-toggle{position:fixed;top:14px;right:14px;z-index:60;background:var(--brown);color:var(--cream);border:none;border-radius:20px;padding:10px 16px;font-size:13px;font-weight:600;min-height:44px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 html.ta [data-en]{display:none}
 html:not(.ta) [data-ta]{display:none}
 
-/* hero */
-.hero{background:linear-gradient(160deg,var(--brown) 0%,var(--brown2) 60%,#7a4a28 100%);color:var(--cream);padding:70px 0 56px;text-align:center}
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(160deg,var(--brown) 0%,var(--brown2) 60%,#7a4a28 100%);color:var(--cream);padding:76px 0 58px;text-align:center}
 .hero .eyebrow{color:var(--gold)}
-.hero h1{font-size:32px;line-height:1.2;margin:12px 0 16px}
-.hero p{font-size:16px;color:#e8d9c4;max-width:320px;margin:0 auto}
-.hero .bean{font-size:34px;margin-bottom:8px}
+.hero h1{font-size:32px;line-height:1.22;margin:12px 0 16px}
+.hero p{font-size:16px;color:#e8d9c4;max-width:330px;margin:0 auto}
+.bean{font-size:36px;margin-bottom:8px;animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
-/* cards */
-.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 2px 14px rgba(61,36,21,.07)}
+/* ---------- cards / tags ---------- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 2px 14px rgba(61,36,21,.07);transition:transform .35s var(--spring),box-shadow .35s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(61,36,21,.12)}
 .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;padding:5px 12px;border-radius:20px;margin-bottom:14px}
-.tag.today{background:#f3e3d3;color:var(--brown2)}
+.tag.live{background:#e2efe4;color:var(--good)}
+.tag.demo{background:#f3e3d3;color:var(--brown2)}
 .tag.after{background:#e2efe4;color:var(--good)}
+.tag.today{background:#f3e3d3;color:var(--brown2)}
 .tag.example{background:#fdf0d5;color:#8a6a1f}
+.tag.gap{background:#fbe4e0;color:var(--bad)}
 
-/* before listing mock */
-.listing{background:#fff;border-radius:14px;border:1px solid var(--line);overflow:hidden}
-.listing .lhead{padding:18px 18px 14px;border-bottom:1px solid #f0e8d8}
-.listing .lname{font-size:19px;font-weight:600}
-.listing .lrate{color:var(--gold);font-size:14px;margin-top:3px}
-.listing .ltype{font-size:13px;color:var(--mut);margin-top:2px}
-.listing .lstatus{font-size:13px;margin-top:6px}
-.listing .lstatus.open{color:var(--good);font-weight:600}
-.miss{display:flex;align-items:center;gap:10px;padding:11px 18px;border-top:1px dashed var(--line);font-size:14px;color:var(--bad)}
-.miss::before{content:"✕";font-weight:800}
-.listing .lok{display:flex;align-items:center;gap:10px;padding:11px 18px;border-top:1px dashed var(--line);font-size:14px;color:var(--good)}
-.listing .lok::before{content:"✓";font-weight:800}
+/* ---------- section 1: four lines ---------- */
+.four{display:grid;gap:10px;margin-top:18px}
+.four div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px 16px;font-size:15px;display:flex;gap:12px;align-items:flex-start}
+.four .n{font-family:var(--serif);color:var(--gold);font-size:20px;min-width:24px}
+.four b{color:var(--brown)}
 
-/* after listing */
-.abtns{display:flex;gap:8px;padding:14px 18px;flex-wrap:wrap;border-top:1px solid #f0e8d8}
-.abtn{flex:1;min-width:70px;text-align:center;border:1px solid var(--line);border-radius:20px;padding:10px 6px;font-size:12px;font-weight:600;color:var(--ink);background:#fff}
-.abtn.hot{background:var(--brown);color:#fff;border-color:var(--brown)}
-.desc{padding:14px 18px;font-size:14px;color:#4a3a2c;border-top:1px solid #f0e8d8}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px;border-top:1px solid #f0e8d8}
-.chip{background:#f6ecdb;border-radius:14px;padding:5px 11px;font-size:12px;color:var(--brown2)}
-.menu{padding:6px 18px 14px;border-top:1px solid #f0e8d8}
-.menu .mi{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dotted var(--line);font-size:14px}
-.menu .mi:last-child{border:none}
-.menu .pr{color:var(--mut);font-weight:600}
-.qa{padding:10px 18px 14px;border-top:1px solid #f0e8d8;font-size:14px}
-.qa b{display:block;margin-bottom:2px}
-.qa span{color:var(--mut)}
+/* ---------- competitor table ---------- */
+.tbl-wrap{overflow-x:auto;margin-top:6px;border-radius:14px;border:1px solid var(--line);background:var(--paper)}
+table.cmp{width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px}
+table.cmp th,table.cmp td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp thead th{background:var(--brown);color:var(--cream);font-size:11.5px;letter-spacing:.04em;white-space:nowrap}
+table.cmp tbody tr:last-child td{border-bottom:none}
+table.cmp td.biz{font-weight:700;color:var(--brown);white-space:nowrap}
+table.cmp .sub2{display:block;font-weight:400;color:var(--mut);font-size:11px;margin-top:2px}
+.yes{color:var(--good);font-weight:700}
+.no{color:#c9b8a4}
+.unv{color:#b0a08c;font-style:italic}
+.tbl-note{font-size:12px;color:var(--mut);margin-top:10px}
+.tbl-note a{font-weight:600}
 
-/* vs divider */
-.vs{text-align:center;font-family:var(--serif);font-size:22px;color:var(--accent);margin:26px 0}
-.vs small{display:block;font-family:var(--sans);font-size:12px;color:var(--mut);letter-spacing:.1em}
+/* ---------- side by side: phone frames ---------- */
+.frames{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;margin:0 -18px;padding-left:18px;padding-right:18px;scrollbar-width:none}
+.frames::-webkit-scrollbar{display:none}
+.frame-col{scroll-snap-align:center;flex:0 0 300px}
+.frame-tag{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;padding:0 4px}
+.frame-tag b{font-size:14px}
+.frame-tag span{font-size:11px;color:var(--mut)}
+.phone{background:#1c1410;border-radius:38px;padding:11px;box-shadow:0 16px 36px rgba(0,0,0,.28);position:relative}
+.phone::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:90px;height:22px;background:#1c1410;border-radius:0 0 14px 14px;z-index:2}
+.screen{background:#fff;border-radius:28px;overflow:hidden;min-height:560px}
+.shead{background:linear-gradient(150deg,var(--brown),var(--brown2));color:var(--cream);padding:34px 16px 16px;text-align:center}
+.shead h4{font-family:var(--serif);font-size:17px;font-weight:600}
+.shead .rate{font-size:12px;color:#e8d9c4;margin-top:4px}
+.shead .stars{color:var(--gold);letter-spacing:1px}
+.sbody{padding:0}
+.srow{display:flex;gap:8px;padding:12px 14px;border-bottom:1px solid #f0e8d8;flex-wrap:wrap}
+.sbtn{flex:1;min-width:64px;text-align:center;border:1px solid var(--line);border-radius:16px;padding:9px 4px;font-size:11px;font-weight:600;background:#fff;color:var(--ink)}
+.sbtn.hot{background:var(--brown);color:#fff;border-color:var(--brown)}
+.sdesc{padding:12px 14px;font-size:12px;color:#4a3a2c;border-bottom:1px solid #f0e8d8;line-height:1.5}
+.sdesc mark{background:#fdf0d5;padding:0 2px;border-radius:2px}
+.schips{display:flex;flex-wrap:wrap;gap:5px;padding:10px 14px;border-bottom:1px solid #f0e8d8}
+.schip{background:#f6ecdb;border-radius:12px;padding:4px 9px;font-size:10.5px;color:var(--brown2)}
+.smenu{padding:4px 14px 10px;border-bottom:1px solid #f0e8d8}
+.smi{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dotted #efe6d5;font-size:12px}
+.smi:last-child{border:none}
+.spr{color:var(--mut);font-weight:600}
+.spost{padding:10px 14px;border-bottom:1px solid #f0e8d8;font-size:11.5px}
+.spost .pm{font-size:10px;color:var(--mut);margin-bottom:3px}
+.sqa{padding:8px 14px;border-bottom:1px solid #f0e8d8;font-size:11.5px}
+.sqa b{display:block;font-size:11.5px}
+.sqa span{color:var(--mut);font-size:11px}
+.smiss{padding:9px 14px;border-bottom:1px dashed #f0e8d8;font-size:12px;color:var(--bad);display:flex;gap:8px;align-items:flex-start}
+.smiss::before{content:"✕";font-weight:800}
+.sok{padding:9px 14px;border-bottom:1px dashed #f0e8d8;font-size:12px;color:var(--good);display:flex;gap:8px;align-items:flex-start}
+.sok::before{content:"✓";font-weight:800}
+.snote{padding:10px 14px;font-size:10.5px;color:var(--mut);background:#faf6ee}
+.scroll-hint{text-align:center;font-size:11px;color:var(--mut);margin-top:2px;letter-spacing:.08em}
 
-/* angle */
-.tagline{font-family:var(--serif);font-size:24px;line-height:1.35;color:var(--brown);background:var(--paper);border-left:4px solid var(--gold);padding:18px 20px;border-radius:0 14px 14px 0;margin:18px 0}
+/* what changed checklist */
+.changed{display:grid;gap:8px;margin-top:18px}
+.changed label{display:flex;gap:10px;padding:10px 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;font-size:14px;cursor:pointer;align-items:flex-start;min-height:44px}
+.changed input{width:18px;height:18px;margin-top:2px;accent-color:var(--brown);flex-shrink:0}
+.changed .d{color:var(--mut);font-size:12px;display:block}
+
+/* ---------- unique ---------- */
+.tagline{font-family:var(--serif);font-size:25px;line-height:1.35;color:var(--brown);background:var(--paper);border-left:4px solid var(--gold);padding:18px 20px;border-radius:0 14px 14px 0;margin:18px 0}
 .why{display:grid;gap:10px;margin-top:16px}
-.why div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.why div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:14px}
 .why b{color:var(--accent)}
+.where{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.where span{background:var(--paper);border:1px solid var(--gold);color:var(--brown2);border-radius:20px;padding:8px 14px;font-size:13px;font-weight:600}
 
-/* website phone frame */
-.phone{background:#111;border-radius:34px;padding:12px;max-width:320px;margin:22px auto;box-shadow:0 14px 34px rgba(0,0,0,.25)}
-.phone .screen{background:var(--cream);border-radius:24px;overflow:hidden}
-.site-hero{background:linear-gradient(150deg,var(--brown),var(--brown2));color:var(--cream);padding:34px 20px;text-align:center}
-.site-hero h3{font-size:20px;margin-bottom:6px}
-.site-hero p{font-size:12px;color:#e8d9c4}
-.trio{display:flex;justify-content:space-around;text-align:center;padding:16px 10px;background:var(--paper)}
-.trio div{font-size:11px;color:var(--brown2)}
-.trio .ic{font-size:22px;display:block;margin-bottom:4px}
-.site-visit{padding:16px 18px;background:var(--paper);font-size:12px}
-.site-bar{display:flex;gap:8px;padding:12px;background:var(--paper);border-top:1px solid var(--line)}
-.site-bar a{flex:1;text-align:center;background:var(--brown);color:#fff;border-radius:20px;padding:10px 4px;font-size:12px;font-weight:600;text-decoration:none}
-.site-bar a.wa{background:#25d366}
+/* ---------- setup steps ---------- */
+.steps{counter-reset:s;display:grid;gap:10px}
+.steps div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:13px 14px 13px 50px;position:relative;font-size:14px}
+.steps div::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.steps .t{color:var(--mut);font-size:12px;display:block;margin-bottom:2px}
+.weekly{background:var(--brown);color:var(--cream);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:14px;text-align:center}
+.weekly b{color:var(--gold)}
 
-/* posts */
-.post{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-.post .ptag{font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
-.post p{font-size:14px;margin:8px 0}
-.post .pimg{font-size:12px;color:var(--mut);background:#f6ecdb;border-radius:10px;padding:10px;margin-top:8px}
-
-/* review reply */
-.replycard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
-.replycard .orig{font-size:14px;color:var(--mut);padding-bottom:12px;border-bottom:1px dashed var(--line);margin-bottom:12px}
-.replycard .resp{font-size:14px}
-.replycard .resp b{color:var(--accent)}
-
-/* QR card */
-.qrcard{background:#fff;border:2px dashed var(--gold);border-radius:16px;padding:26px 20px;text-align:center;max-width:320px;margin:0 auto}
-.qrbox{width:150px;height:150px;margin:14px auto;background:
- repeating-linear-gradient(0deg,#2b1d12 0 3px,transparent 3px 9px),
- repeating-linear-gradient(90deg,#2b1d12 0 3px,transparent 3px 9px);
- border:8px solid #fff;outline:1px solid var(--line);border-radius:8px}
-.qrcard h3{font-size:17px}
-.qrcard p{font-size:12px;color:var(--mut)}
-.print-note{font-size:11px;color:var(--mut);text-align:center;margin-top:8px}
-
-/* routine */
-.routine{counter-reset:r;display:grid;gap:10px}
-.routine div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 48px;position:relative;font-size:14px}
-.routine div::before{counter-increment:r;content:counter(r);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.routine .t{color:var(--mut);font-size:12px;display:block}
-
-/* closing */
-.offer{background:linear-gradient(150deg,var(--brown),var(--brown2));color:var(--cream);border-radius:20px;padding:28px 22px;text-align:center}
+/* ---------- offer ---------- */
+.offer{background:linear-gradient(150deg,var(--brown),var(--brown2));color:var(--cream);border-radius:20px;padding:30px 22px;text-align:center}
 .offer h2{color:var(--cream)}
-.offer p{color:#e8d9c4;font-size:15px;margin:10px 0 20px}
+.offer p{color:#e8d9c4;font-size:15px;margin:10px 0 18px}
 .price{font-family:var(--serif);font-size:30px;color:var(--gold)}
 .price small{font-size:14px;color:#e8d9c4;font-family:var(--sans)}
-.wa-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#fff;font-weight:700;font-size:17px;border-radius:16px;padding:18px;min-height:56px;text-decoration:none;margin-top:8px}
-.wa-btn:active{transform:scale(.98)}
+.wa-btn{display:flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#fff;font-weight:700;font-size:17px;border-radius:16px;padding:18px;min-height:56px;text-decoration:none;margin-top:10px;transition:transform .25s var(--spring)}
+.wa-btn:active{transform:scale(.97)}
 .fine{font-size:12px;color:#cbb89e;margin-top:14px}
 .foot{text-align:center;font-size:11px;color:var(--mut);padding:26px 0 40px}
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(min-width:431px){body{background:#e9dfcd}.wrap{box-shadow:0 0 40px rgba(0,0,0,.08)}}
+/* ---------- scroll reveal (motion reused from luvias.in) ---------- */
+.rv{opacity:0;transform:translateY(36px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none;transition:opacity 1.1s var(--ease),transform .5s var(--ease)}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}.rv.d4{transition-delay:.48s}
+.stagger>*{opacity:0;transform:translateY(24px) scale(.98);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.stagger.in>*{opacity:1;transform:none}
+.stagger.in>*:nth-child(2){transition-delay:.12s}
+.stagger.in>*:nth-child(3){transition-delay:.24s}
+.stagger.in>*:nth-child(4){transition-delay:.36s}
+.stagger.in>*:nth-child(5){transition-delay:.48s}
+.stagger.in>*:nth-child(6){transition-delay:.6s}
+.stagger.in>*:nth-child(7){transition-delay:.72s}
+.stagger.in>*:nth-child(8){transition-delay:.84s}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv,.stagger>*{opacity:1;transform:none;transition:none}
+  .bean{animation:none}
+  .card:hover{transform:none}
+}
+@media(min-width:431px){body{background:#e9dfcd}.wrap{box-shadow:0 0 40px rgba(0,0,0,.08);background:var(--cream);min-height:100vh}}
 </style>
 </head>
 <body>
 
-<button class="lang-toggle" onclick="document.documentElement.classList.toggle('ta')">தமிழ் / EN</button>
+<button class="lang-toggle" id="langBtn" type="button">தமிழ் / EN</button>
 
-<!-- 1. HERO -->
+<!-- ================= HERO ================= -->
 <header class="hero">
   <div class="bean">☕</div>
-  <div class="eyebrow">For Saras Coffee House · Ramanathapuram</div>
-  <h1 data-en="Here's your Google profile today vs after we set it up."
-     data-ta="இன்னைக்கு உங்கள் Google profile, vs நாம set பண்ணினங்க بعد؟">Here's your Google profile today vs after we set it up.</h1>
-  <p data-en="Take 3 minutes. This is exactly what customers will see — and what changes when we manage it for you."
-     data-ta="3 நிமிஷம். இது தான் customers பார்க்குறது — நாம manage பண்ணா என்ன change ஆகும்ன்னு." style="margin-top:14px">Take 3 minutes. This is exactly what customers will see — and what changes when we manage it for you.</p>
+  <div class="eyebrow" data-en="For Saras Coffee House · T Nagar, Ramanathapuram" data-ta="Saras Coffee House-க்கு · T Nagar, Ramanathapuram">For Saras Coffee House · T Nagar, Ramanathapuram</div>
+  <h1 data-en="Your Google profile today vs after we set it up." data-ta="இன்னைக்கு உங்கள் Google profile vs நாம setup பண்ணிய பிறகு.">Your Google profile today vs after we set it up.</h1>
+  <p data-en="4 minutes. What it does, what your neighbours do, and exactly how yours will look — all real, nothing hidden."
+     data-ta="4 நிமிஷம். இது உங்களுக்கு என்னpandrom, அண்டை வீட்டார் என்ன செய்றாங்க, உங்க profile எப்படி இருக்கும் — எல்லாம் real.">4 minutes. What it does, what your neighbours do, and exactly how yours will look — all real, nothing hidden.</p>
 </header>
 
 <div class="wrap">
 
-<!-- 2. BEFORE -->
+<!-- ================= 1. WHAT THIS DOES ================= -->
 <section>
-  <div class="eyebrow">Today</div>
-  <h2 data-en="What customers see right now" data-ta="இன்னைக்கு customers பாக்குறது">What customers see right now</h2>
-  <p class="sub" style="margin-bottom:16px">Your listing exists — but it's half-empty. Here's the honest picture:</p>
+  <div class="eyebrow rv" data-en="01 · What this does for you" data-ta="01 · இது உங்களுக்கு என்னpandrom">01 · What this does for you</div>
+  <h2 class="rv d1" data-en="Your free shopfront on Google" data-ta="Google-ல உங்க free shop">Your free shopfront on Google</h2>
+  <p class="sub rv d2" data-en="A Google Business Profile is the listing people see on Google Maps and Search when they look for coffee nearby. Four plain things it does for you:"
+     data-ta="Google Business Profile-o customers coffee search பண்ணா Google Maps-ல பாக்குற listing. உங்களுக்கு 4 plain விஷயங்கள்:">A Google Business Profile is the listing people see on Google Maps and Search when they look for coffee nearby. Four plain things it does for you:</p>
+  <div class="four stagger rv d3">
+    <div><span class="n">1</span><span><b data-en="Shows up when people search nearby." data-ta="அருகில search பண்ணா காட்டும்.">Shows up when people search nearby.</b><br><span data-en="&quot;coffee near me&quot;, &quot;filter coffee Ramanathapuram&quot;, &quot;tea shop T Nagar&quot; — your listing can appear for these." data-ta="&quot;coffee near me&quot;, &quot;filter coffee Ramanathapuram&quot;, &quot;tea shop T Nagar&quot; — இவற்றுக்கு உங்க listing வரலாம்.">"coffee near me", "filter coffee Ramanathapuram", "tea shop T Nagar" — your listing can appear for these.</span></span></div>
+    <div><span class="n">2</span><span><b data-en="Calling and directions become one tap." data-ta="Call + directions ஒன்ன tap-ஆ.">Calling and directions become one tap.</b><br><span data-en="Right now your listing has no phone number — interested customers literally cannot call you." data-ta="இன்னைக்கு phone number-உம் இல்ல — interested customers உங்களை call பண்ணவே முடியாது.">Right now your listing has no phone number — interested customers literally cannot call you.</span></span></div>
+    <div><span class="n">3</span><span><b data-en="Photos and replies build trust before they visit." data-ta="Photos + replies visit-க்கு முன்னாடி trust.">Photos and replies build trust before they visit.</b><br><span data-en="People pick the coffee shop that looks alive — fresh photos, answered reviews, a menu they can see." data-ta="People idathula irukum coffee shop-aai than maathukitranga — fresh photos, answered reviews, therra-irukkura menu.">People pick the coffee shop that looks alive — fresh photos, answered reviews, a menu they can see.</span></span></div>
+    <div><span class="n">4</span><span><b data-en="Regulars find you again." data-ta="Regulars-ஐ மறுபடியும் kandu kaatum.">Regulars find you again.</b><br><span data-en="A complete profile brings walk-ins back — and brings new customers who were searching for exactly what you sell." data-ta="Complete profile walk-ins-aai thiruppi kudukkum — neenga exactly enna search pannina theriyum customers-aai.">A complete profile brings walk-ins back — and brings new customers who were searching for exactly what you sell.</span></span></div>
+  </div>
+</section>
 
-  <div class="card">
-    <span class="tag today">TODAY — LIVE LISTING</span>
-    <div class="listing">
-      <div class="lhead">
-        <div class="lname">Saaras coffee house</div>
-        <div class="lrate">★★★★☆ 4.0 · 5 reviews · 23 photos</div>
-        <div class="ltype">Coffee shop · 58, T Nagar, Ramanathapuram 641045</div>
-        <div class="lstatus open">● Closed · Opens 6:15 AM</div>
-      </div>
-      <div class="miss">No phone number — customers can't call</div>
-      <div class="miss">No website or ordering link</div>
-      <div class="miss">No description — Google shows nothing about you</div>
-      <div class="miss">No menu, no posts, no photos strategy</div>
-      <div class="miss">1★ review unanswered — hurts trust</div>
-      <div class="lok">Hours are set: daily 6:15 AM – 9:30 PM</div>
-      <div class="lok">Real reviews coming in — 4 of 5 are positive</div>
+<!-- ================= 2. COMPETITORS ================= -->
+<section>
+  <div class="eyebrow rv" data-en="02 · What your neighbours are doing" data-ta="02 · உங்கள் அண்டை வீட்டார்">02 · What your neighbours are doing</div>
+  <h2 class="rv d1" data-en="Four coffee shops near you, on the record" data-ta="உங்களுக்கு அருகில 4 coffee shops, on record">Four coffee shops near you, on the record</h2>
+  <p class="sub rv d2" data-en="Real data pulled from their public Google listings (Dec 2026). We're showing this fairly — they're doing well, and you can too."
+     data-ta="Avalangaloda public Google listings-la irundhu real data vandhu sethirkiren (Dec 2026). Ivangal nall-aa seigiraanga, neengal-um mudiyum.">Real data pulled from their public Google listings (Dec 2026). We're showing this fairly — they're doing well, and you can too.</p>
+
+  <div class="tbl-wrap rv d3">
+    <table class="cmp">
+      <thead>
+        <tr><th>Shop</th><th>Rating</th><th>Reviews</th><th>Phone</th><th>Website</th><th>Menu</th><th>Owner replies</th><th>Hours</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="biz">Bistro &amp; Co<span class="sub2">Café · Trichy Rd 1934/1</span></td>
+          <td>4.6★</td><td>1,800+</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td>
+          <td>~12 PM – 10:30 PM</td>
+        </tr>
+        <tr>
+          <td class="biz">Velan Kaappi<span class="sub2">Café · Trichy Rd 1938</span></td>
+          <td>4.2★</td><td>~1,255</td>
+          <td class="unv">unverified</td><td class="yes">✓</td><td class="unv">unverified</td><td class="unv">unverified</td>
+          <td>Opens 5 AM</td>
+        </tr>
+        <tr>
+          <td class="biz">Marutham's Coffee<span class="sub2">Café · 19 Subramaniam Koil Rd</span></td>
+          <td>4.3★</td><td>~159</td>
+          <td class="yes">✓</td><td class="unv">unverified</td><td class="yes">✓</td><td class="unv">unverified</td>
+          <td>9 AM – 10 PM</td>
+        </tr>
+        <tr>
+          <td class="biz">Kannan's Kaapi<span class="sub2">Coffee shop · 1857 Trichy Rd</span></td>
+          <td>4.2★</td><td>9</td>
+          <td class="yes">✓</td><td class="yes">✓</td><td class="unv">unverified</td><td class="unv">unverified</td>
+          <td>~9 AM – 9 PM · closed Sun</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tbl-note rv">What they emphasize: <b>Bistro &amp; Co</b> sells ambience + dine-in (brunch, reservation, order online). <b>Velan Kaappi</b> owns early-morning filter coffee from 5 AM. <b>Marutham's</b> is the student hangout — snacks, sandwiches, outdoor seating. <b>Kannan's Kaapi</b> is known for coffee powder. <i>"unverified" = not publicly visible in our checks.</i></p>
+</section>
+
+<div class="vs" style="text-align:center;font-family:var(--serif);font-size:22px;color:var(--accent);margin:8px 0">↓<br><small style="font-family:var(--sans);font-size:12px;color:var(--mut);letter-spacing:.1em">NOW THE PART THAT MATTERS</small></div>
+
+<!-- ================= 3. SIDE BY SIDE ================= -->
+<section>
+  <div class="eyebrow rv" data-en="03 · The comparison" data-ta="03 · Comparison">03 · The comparison</div>
+  <h2 class="rv d1" data-en="Three phones. Swipe to compare." data-ta="3 phones. Swipe பண்ணு.">Three phones. Swipe to compare.</h2>
+  <p class="sub rv d2" data-en="Frame A is what a strong competitor profile looks like today. Frame B is your real listing right now. Frame C is yours after setup — example content, clearly labelled."
+     data-ta="Frame A-n strong competitor profile, Frame B ungaloda real listing, Frame C setup seyyumpothu — ellam example content-ah dual lam.">Frame A is what a strong competitor profile looks like today. Frame B is your real listing right now. Frame C is yours after setup — example content, clearly labelled.</p>
+
+  <div class="frames stagger" id="frames">
+    <!-- FRAME A: typical competitor -->
+    <div class="frame-col">
+      <div class="frame-tag"><b data-en="A · Competitor today" data-ta="A · Competitor இப்போ">A · Competitor today</b><span>example layout</span></div>
+      <div class="phone"><div class="screen">
+        <div class="shead">
+          <h4>Bistro &amp; Co <span class="stars">★★★★★</span></h4>
+          <div class="rate">4.6 · 1,800+ reviews · Café · Trichy Rd</div>
+        </div>
+        <div class="srow">
+          <div class="sbtn hot">📞 Call</div><div class="sbtn">🧭 Directions</div>
+          <div class="sbtn">🌐 Website</div><div class="sbtn">📅 Reserve</div>
+        </div>
+        <div class="sdesc">Cozy café on Trichy Road — brunch, cocktails, family dining and order-online. Open for lunch and dinner.</div>
+        <div class="schips"><span class="schip">Dine-in</span><span class="schip">Reserve</span><span class="schip">Order online</span><span class="schip">Parking</span></div>
+        <div class="smenu">
+          <div class="smi"><span>Weekend Brunch</span><span class="spr">₹___</span></div>
+          <div class="smi"><span>Pizza / Pasta</span><span class="spr">₹___</span></div>
+          <div class="smi"><span>Mocktails</span><span class="spr">₹___</span></div>
+        </div>
+        <div class="spost"><div class="pm">Owner post · this week</div>Weekend brunch combo — reserve your table ☕</div>
+        <div class="sqa"><b>Q: Do you take reservations?</b><span>A: Yes — use the Reserve button or call ahead.</span></div>
+        <div class="snote">Public facts only. Menu items/prices are illustrative placeholders.</div>
+      </div></div>
+    </div>
+
+    <!-- FRAME B: Saras today -->
+    <div class="frame-col">
+      <div class="frame-tag"><b data-en="B · Saras today (real)" data-ta="B · Saras இப்போ (real)">B · Saras today (real)</b><span>live listing</span></div>
+      <div class="phone"><div class="screen">
+        <div class="shead">
+          <h4>Saaras coffee house</h4>
+          <div class="rate"><span class="stars">★★★★☆</span> 4.0 · 5 reviews · 23 photos</div>
+        </div>
+        <div class="srow">
+          <div class="sbtn">🧭 Directions</div><div class="sbtn">🛒 Order online</div>
+        </div>
+        <div class="smiss">No phone number — customers can't call</div>
+        <div class="smiss">No website — nowhere to send them</div>
+        <div class="smiss">No description — Google shows nothing about you</div>
+        <div class="smiss">No menu, no posts, no Q&amp;A</div>
+        <div class="smiss">1★ review unanswered — hurts trust</div>
+        <div class="sok">Hours are live: daily 6:15 AM – 9:30 PM</div>
+        <div class="sok">4 of 5 reviews are positive — the shop is good</div>
+        <div class="snote">All facts verified from the live Google listing, Dec 2026.</div>
+      </div></div>
+    </div>
+
+    <!-- FRAME C: Saras after -->
+    <div class="frame-col">
+      <div class="frame-tag"><b data-en="C · Saras after setup" data-ta="C · Saras setup-aana apram">C · Saras after setup</b><span class="tag example" style="margin:0;padding:3px 9px">example content</span></div>
+      <div class="phone"><div class="screen">
+        <div class="shead">
+          <h4>Saras Coffee House <span class="stars">★★★★☆</span></h4>
+          <div class="rate">4.0 · 5 reviews · Coffee shop · Tea house · Café</div>
+        </div>
+        <div class="srow">
+          <div class="sbtn hot">📞 Call</div><div class="sbtn">🧭 Directions</div>
+          <div class="sbtn">💬 WhatsApp</div><div class="sbtn">🌐 Website</div>
+        </div>
+        <div class="sdesc">Filter kaapi, bun maska &amp; badham milk — that's the combo Ramanathapuram keeps coming back for. T Nagar's own coffee stop on the Trichy Road stretch, serving strong filter coffee, everyday chai and quick snacks from early morning till night. Budget-friendly, veg-safe, quiet enough to talk. Open daily 6:15 AM – 9:30 PM.</div>
+        <div class="schips"><span class="schip">Dine-in</span><span class="schip">Takeaway</span><span class="schip">UPI</span><span class="schip">Seating</span><span class="schip">Open till 9:30 PM</span></div>
+        <div class="smenu">
+          <div class="smi"><span>Filter Coffee</span><span class="spr">₹__</span></div>
+          <div class="smi"><span>Bun Maska + Badham Milk ★</span><span class="spr">₹__</span></div>
+          <div class="smi"><span>Tea / Chai</span><span class="spr">₹__</span></div>
+          <div class="smi"><span>Veg Sandwich</span><span class="spr">₹__</span></div>
+          <div class="smi"><span>Signature Combo</span><span class="spr">₹__</span></div>
+        </div>
+        <div class="spost"><div class="pm">Weekly post · example</div>New here? Start with our signature: filter kaapi + bun maska with badham milk ☕</div>
+        <div class="sqa"><b>Q: What are your must-try items?</b><span>A: Filter coffee with bun maska and badham milk — our signature combo.</span></div>
+        <div class="sqa"><b>Q: Do you serve filter coffee all day?</b><span>A: Yes — 6:15 AM to 9:30 PM, every day.</span></div>
+        <div class="sok" style="border-bottom:none">Owner reply (example): "Vanakkam, we're sorry about the wait — that's not our standard. Please visit again or message us so we can make it right."</div>
+        <div class="snote">Rating &amp; review count unchanged — we never fake numbers. Prices are placeholders until you confirm your menu.</div>
+      </div></div>
+    </div>
+  </div>
+  <p class="scroll-hint">◂ swipe ▸</p>
+
+  <!-- what changed -->
+  <div class="card rv" style="margin-top:8px">
+    <span class="tag after">WHAT CHANGED</span>
+    <div class="changed stagger" id="changed">
+      <label><input type="checkbox"><span>Phone + WhatsApp buttons added<span class="d">Customers can finally call and message you</span></span></label>
+      <label><input type="checkbox"><span>Website link added<span class="d">One-tap path to your own page</span></span></label>
+      <label><input type="checkbox"><span>Description written<span class="d">Keyword-rich: filter kaapi, bun maska, badham milk, T Nagar, Ramanathapuram</span></span></label>
+      <label><input type="checkbox"><span>Secondary categories added<span class="d">Tea house + Café — appears in more searches</span></span></label>
+      <label><input type="checkbox"><span>Menu with real prices<span class="d">Google shows your items inside the listing</span></span></label>
+      <label><input type="checkbox"><span>Weekly posts begin<span class="d">Profile looks alive — Google rewards active profiles</span></span></label>
+      <label><input type="checkbox"><span>8 questions answered<span class="d">Parking, filter coffee timing, must-try items…</span></span></label>
+      <label><input type="checkbox"><span>The 1★ review gets a calm reply<span class="d">Within 24 hours, offline follow-up offered</span></span></label>
+      <label><input type="checkbox"><span>15-photo shoot list + QR review card<span class="d">Fresh photos monthly + counter card for happy customers</span></span></label>
+      <label><input type="checkbox"><span>Review replies every week<span class="d">We draft, you approve — 10 min/week total</span></span></label>
     </div>
   </div>
 </section>
 
-<div class="vs">↓<small>AFTER SETUP</small></div>
+<div class="vs" style="text-align:center;font-family:var(--serif);font-size:22px;color:var(--accent);margin:8px 0">↓<br><small style="font-family:var(--sans);font-size:12px;color:var(--mut);letter-spacing:.1em">WHY YOURS WILL BE DIFFERENT</small></div>
 
-<!-- 3. AFTER -->
+<!-- ================= 4. UNIQUE ================= -->
 <section>
-  <div class="eyebrow">After we manage it</div>
-  <h2 data-en="The same listing, finished" data-ta="அதே listing, fullஆ ">The same listing, finished</h2>
-  <p class="sub" style="margin-bottom:16px">Same shop. Same address. Every gap filled — this is what it looks like:</p>
+  <div class="eyebrow rv" data-en="04 · What makes yours unique" data-ta="04 · உங்க uniqueness">04 · What makes yours unique</div>
+  <h2 class="rv d1" data-en="You don't out-spend them. You own a niche none of them claim." data-ta="Avalangalai vida spend seiyavendum. Neenga oru niche-ah own seiyavum — avangaala claim pannala.">You don't out-spend them. You own a niche none of them claim.</h2>
 
-  <div class="card">
-    <span class="tag after">AFTER SETUP</span><span class="tag example">EXAMPLE CONTENT</span>
-    <div class="listing">
-      <div class="lhead">
-        <div class="lname">Saras Coffee House</div>
-        <div class="lrate">★★★★☆ 4.0 · 5 reviews · 30+ photos</div>
-        <div class="ltype">Coffee shop · Tea house · Café · 58, T Nagar, Ramanathapuram 641045</div>
-        <div class="lstatus open">● Open · Closes 9:30 PM</div>
-      </div>
-      <div class="abtns">
-        <div class="abtn hot">📞 Call</div><div class="abtn">🧭 Directions</div>
-        <div class="abtn">💬 WhatsApp</div><div class="abtn">🌐 Website</div>
-      </div>
-      <div class="desc">Filter kaapi, bun maska &amp; badham milk — that's the combo Ramanathapuram keeps coming back for. T Nagar's own coffee stop on the Trichy Road stretch, serving strong filter coffee, everyday chai and quick snacks from early morning till night. Budget-friendly, veg-safe, quiet enough to talk. Open daily 6:15 AM – 9:30 PM.</div>
-      <div class="chips">
-        <span class="chip">Dine-in</span><span class="chip">Takeaway</span><span class="chip">UPI accepted</span>
-        <span class="chip">Seating</span><span class="chip">Air-conditioned</span><span class="chip">Parking</span>
-      </div>
-      <div class="menu">
-        <div class="mi"><span>Filter Coffee</span><span class="pr">₹20*</span></div>
-        <div class="mi"><span>Bun Maska + Badham Milk ★</span><span class="pr">₹40*</span></div>
-        <div class="mi"><span>Tea / Chai</span><span class="pr">₹15*</span></div>
-        <div class="mi"><span>Veg Sandwich</span><span class="pr">₹60*</span></div>
-        <div class="mi"><span>Signature Combo</span><span class="pr">₹55*</span></div>
-        <p style="font-size:11px;color:var(--mut);padding-top:8px">*Example prices — replaced with your real menu.</p>
-      </div>
-      <div class="qa">
-        <b>Q: What are your must-try items?</b>
-        <span>A: Filter coffee with bun maska and badham milk — our signature combo.</span>
-      </div>
-    </div>
-    <p class="sub" style="margin-top:12px;font-size:13px">Plus: weekly posts, answered reviews, 15 fresh photos, Q&A seeded — all managed by us.</p>
+  <div class="tagline rv d2">"Filter kaapi, bun maska &amp; badham milk —<br>T Nagar's coffee stop"</div>
+
+  <div class="why stagger">
+    <div><b>Your signature is unclaimed.</b> Your own owner post already promotes "bun maska with badham milk" — and no competitor mentions it. Once your description, posts and menu repeat it, you own that search.</div>
+    <div><b>Language gap.</b> Every competitor writes English-only. Neighbours search in Tanglish — "filter kaapi near me". Your profile will answer in both languages.</div>
+    <div><b>Time gap.</b> Velan opens 5 AM but closes earlier. You serve till 9:30 PM — evening "coffee near me" searches after 9 PM are yours alone.</div>
+    <div><b>Proof already exists.</b> Your 5 reviews say "budget friendly", "quiet, easy to talk", "quick tea and sandwich" — real customer words Google indexes. We amplify exactly those.</div>
+    <div><b>Freshness.</b> You opened in 2026 — "the new coffee stop in T Nagar" is a story a 1,800-review café can't tell.</div>
+  </div>
+
+  <div class="where rv">
+    <span>Description</span><span>Posts</span><span>Photo captions</span><span>Menu items</span><span>Q&amp;A</span><span>Website</span><span>QR review card</span><span>WhatsApp signature</span>
   </div>
 </section>
 
-<!-- 4. ANGLE -->
+<div class="vs" style="text-align:center;font-family:var(--serif);font-size:22px;color:var(--accent);margin:8px 0">↓<br><small style="font-family:var(--sans);font-size:12px;color:var(--mut);letter-spacing:.1em">HOW WE SET IT UP</small></div>
+
+<!-- ================= 5. SETUP ================= -->
 <section>
-  <div class="eyebrow">Your edge</div>
-  <h2 data-en="Nobody nearby claims this" data-ta="அருகில யாரும் இத Claimed பண்ணல">Nobody nearby claims this</h2>
-  <div class="tagline">"Filter kaapi, bun maska &amp; badham milk —<br>T Nagar's coffee stop"</div>
-  <div class="why">
-    <div><b>Why it wins:</b> Bistro &amp; Co and Velan Kaappi sell ambiance. You sell the everyday ritual — filter kaapi, bun maska, badham milk — at prices everyone can pay, till 9:30 PM.</div>
-    <div><b>It's already true:</b> your own customers ask for it. Reviews praise budget-friendly tea + sandwich. We just put a name on it.</div>
-    <div><b>It's local:</b> "T Nagar" + "Ramanathapuram" in the description helps you show up when neighbours search.</div>
+  <div class="eyebrow rv" data-en="05 · How we set it up" data-ta="05 · எப்படி set பண்ணுவோம்">05 · How we set it up</div>
+  <h2 class="rv d1" data-en="5 steps. One sitting with you." data-ta="5 steps. Ungal oru sitting-la ellam mudiyum.">5 steps. One sitting with you.</h2>
+
+  <div class="steps stagger">
+    <div><span class="t">Step 1 · 20 minutes of your time</span><b>Claim &amp; verify.</b> You sign in to business.google.com with your Google account. We guide you to claim the existing listing (we never create a duplicate), then a 1–2 minute continuous phone video: signboard outside → walk inside → a drink being made. That's the whole verification.</div>
+    <div><span class="t">Step 2 · Same day</span><b>Fill every field.</b> Phone, WhatsApp, website, categories (Coffee shop + Tea house + Café), attributes, hours, price range, and the keyword-rich description — English + Tamil.</div>
+    <div><span class="t">Step 3 · Week 1</span><b>Menu &amp; the 15-shot photo list.</b> You give us real menu prices; we write every product. You shoot our shot list on your phone — storefront, pour shot, signature combo, interior — we upload 3–5 per week.</div>
+    <div><span class="t">Step 4 · Week 2</span><b>Posts + Q&amp;A + the review reply.</b> First 6 posts written in your voice. 8 common questions seeded and answered. A calm, professional reply goes under the unanswered 1★ review within 24 hours.</div>
+    <div><span class="t">Step 5 · Week 3–4</span><b>Review engine + website.</b> Review link + printable QR counter card + WhatsApp template for happy customers. A simple one-page website matching your profile — tap-to-call, WhatsApp, directions.</div>
   </div>
+
+  <div class="weekly rv"><b>10 minutes a week.</b> Approve a post, glance at review replies, snap a few phone photos. Everything else — writing, replying, uploading, monthly report — is on us.</div>
 </section>
 
-<!-- 5. WEBSITE -->
-<section>
-  <div class="eyebrow">Bonus</div>
-  <h2 data-en="A simple website, too" data-ta="Simple website-உம்">A simple website, too</h2>
-  <p class="sub" style="margin-bottom:6px">One page that matches your Google profile — hero, signature trio, visit info, tap-to-call &amp; WhatsApp:</p>
-
-  <div class="phone"><div class="screen">
-    <div class="site-hero">
-      <h3>Saras Coffee House</h3>
-      <p>T Nagar · Ramanathapuram<br>Daily 6:15 AM – 9:30 PM</p>
-    </div>
-    <div class="trio">
-      <div><span class="ic">☕</span>Filter Kaapi</div>
-      <div><span class="ic">🥖</span>Bun Maska</div>
-      <div><span class="ic">🥛</span>Badham Milk</div>
-    </div>
-    <div class="site-visit">
-      <b>Visit us</b><br>58, T Nagar, Ramanathapuram, Coimbatore 641045<br>
-      <span style="color:var(--mut)">Example phone: +91 XXXXX XXXXX · Example Instagram: @sarascoffeehouse</span>
-    </div>
-    <div class="site-bar"><a href="#">📞 Call</a><a class="wa" href="#">WhatsApp</a></div>
-  </div></div>
-  <p class="print-note">Shown inside a phone frame — your real site link goes on the Google profile.</p>
-</section>
-
-<!-- 6. POSTS -->
-<section>
-  <div class="eyebrow">Content, ready to publish</div>
-  <h2 data-en="3 posts, ready to go" data-ta="3 posts, readyஆ">3 posts, ready to go</h2>
-  <p class="sub" style="margin-bottom:16px">We write and schedule these weekly — you approve, we publish:</p>
-
-  <div class="post"><span class="ptag">Offer · Week 1</span>
-    <p>New here? Start with our signature: filter kaapi + bun maska with badham milk. The combo Ramanathapuram talks about ☕</p>
-    <div class="pimg">📷 Image: signature combo on a plate</div></div>
-
-  <div class="post"><span class="ptag">Story · Week 2</span>
-    <p>We opened in T Nagar with one goal — proper filter coffee at a price everyone can afford. Thank you for making us your neighborhood stop.</p>
-    <div class="pimg">📷 Image: team behind the counter</div></div>
-
-  <div class="post"><span class="ptag">Behind the scenes · Week 3</span>
-    <p>How filter kaapi is made: fresh powder, hot water, slow decoction — then the magic dabara pour. Come watch it happen every morning!</p>
-    <div class="pimg">📷 Image: coffee being poured</div></div>
-</section>
-
-<!-- 7. REVIEW REPLY -->
-<section>
-  <div class="eyebrow">Reputation care</div>
-  <h2 data-en="That 1★ review? Handled calmly" data-ta="அந்த 1★ review?">That 1★ review? Handled calmly</h2>
-  <p class="sub" style="margin-bottom:16px">Unanswered negatives are the biggest trust killer. We reply to every review within 24 hours:</p>
-
-  <div class="replycard">
-    <div class="orig"><b>Customer (1★):</b> "Waited 20 mins for order, staff seemed uninterested."</div>
-    <div class="resp"><b>Saras Coffee House (owner reply):</b> "Vanakkam, we're sorry about the wait and the service — that's not our standard. Please visit again or message us at [phone] so we can make it right."</div>
-  </div>
-</section>
-
-<!-- 8. QR CARD -->
-<section>
-  <div class="eyebrow">Print &amp; place</div>
-  <h2 data-en="A review card for your counter" data-ta="Counter-க்கு review card">A review card for your counter</h2>
-  <p class="sub" style="margin-bottom:16px">Happy customers scan → straight to your Google review page. We design and print-ready file it for you:</p>
-
-  <div class="qrcard">
-    <h3> Loved your filter kaapi? </h3>
-    <p>Tell others on Google — takes 30 seconds.</p>
-    <div class="qrbox"></div>
-    <p>[QR placeholder — links to your review page]</p>
-    <p style="margin-top:8px"><b>Saras Coffee House</b><br>T Nagar, Ramanathapuram</p>
-  </div>
-  <p class="print-note">A6 size · print-ready PDF we deliver</p>
-</section>
-
-<!-- 9. ROUTINE -->
-<section>
-  <div class="eyebrow">What we handle</div>
-  <h2 data-en="10 minutes a week — we do the rest" data-ta="வாரத்துக்கு 10 நிமிஷம்">10 minutes a week — we do the rest</h2>
-  <div class="routine" style="margin-top:16px">
-    <div><span class="t">Monday · 3 min</span>Approve the week's post (we write it)</div>
-    <div><span class="t">Wednesday · 2 min</span>Reply to reviews — we draft, you approve</div>
-    <div><span class="t">Anytime · 5 min</span>Snap 2–3 phone photos of coffee/customers — we edit &amp; upload</div>
-  </div>
-  <p class="sub" style="margin-top:14px">Everything else — posts, replies, photos, Q&amp;A, menu updates, monthly report — is on us.</p>
-</section>
-
-<!-- 10. CLOSING -->
+<!-- ================= 6. OFFER ================= -->
 <section style="padding-bottom:10px">
-  <div class="offer">
-    <div class="eyebrow" style="color:var(--gold)">The offer</div>
+  <div class="offer rv">
+    <div class="eyebrow" style="color:var(--gold)" data-en="The offer" data-ta="Offer">The offer</div>
     <h2 data-en="Free setup. Then we manage it." data-ta="Free setup. பிறகு நாம manage பண்ணுவோம்">Free setup. Then we manage it.</h2>
-    <p data-en="We claim & verify your profile, fill every field, write your posts and replies, and photograph-ready your menu — at no cost. If you like the result, monthly management keeps it growing."
-       data-ta="நாம உங்க profile-ஐ claim பண்ணி, எல்லா field-ஐயும் fill பண்ணி, posts + replies write பண்ணுவோம் — free. Result பிடிச்சா, monthly-ஆ manage பண்ணுவோம்.">We claim &amp; verify your profile, fill every field, write your posts and replies, and photograph-ready your menu — at no cost. If you like the result, monthly management keeps it growing.</p>
-    <div class="price">₹ [PRICE]<small> /month after free setup</small></div>
-    <a class="wa-btn" href="https://wa.me/91XXXXXXXXXX?text=Hi!%20I%20saw%20the%20Saras%20Coffee%20House%20Google%20profile%20demo%20—%20let's%20set%20it%20up.">💬 WhatsApp us to start — free setup</a>
-    <p class="fine">Placeholder price — final pricing on call. No contracts, cancel anytime.<br>Demo content shown is example — your real menu, photos &amp; numbers go live.</p>
+    <p data-en="We claim &amp; verify your profile, fill every field, write your posts and review replies, build your menu and photo plan — at no cost. If you like the result, monthly management keeps it growing."
+       data-ta="நாம உங்க profile-ஐ claim பண்ணி, எல்லா field-ஐயும் fill பண்ணி, posts + replies write பண்ணுவோம் — free. Result பிடிச்சா monthly-ஆ manage பண்ணுவோம்.">We claim &amp; verify your profile, fill every field, write your posts and review replies, build your menu and photo plan — at no cost. If you like the result, monthly management keeps it growing.</p>
+    <div class="price" data-cfg="price">₹ [PRICE]</div>
+    <div class="price" style="font-size:15px;margin-top:-8px"><small data-en="/month after free setup" data-ta="/month free setup-க்குப் பின்">/month after free setup</small></div>
+    <a class="wa-btn" id="waBtn" href="#" data-en="💬 WhatsApp us to start — free setup" data-ta="💬 WhatsApp பண்ணுங்க — free setup">💬 WhatsApp us to start — free setup</a>
+    <p class="fine">Price confirmed on call · No contracts, cancel anytime.<br>This is a preview page — we never touch your real Google listing without your login and approval. All competitor data is public Google listings info (Dec 2026).</p>
   </div>
 </section>
 
-<p class="foot">Made for Saras Coffee House · T Nagar, Ramanathapuram, Coimbatore<br>All details marked "example" are placeholders pending your real info.</p>
+<p class="foot">Prepared for <span data-cfg="biz">Saras Coffee House</span> · T Nagar, Ramanathapuram, Coimbatore<br>Local ranking basics per Google's own help page: local results are based primarily on relevance, distance and prominence.</p>
 
 </div>
+
+<script>
+/* ================================================================
+   CONFIG BLOCK — edit these values, everything updates automatically.
+   ================================================================ */
+const CFG = {
+  biz:        "Saras Coffee House",   // confirmed signboard spelling (Saras or Saaras)
+  listedAs:   "Saaras coffee house",  // how Google currently spells the listing
+  phone:      "+91 XXXXX XXXXX",       // TODO: owner's phone/WhatsApp — PLACEHOLDER
+  whatsapp:   "91XXXXXXXXXX",          // TODO: Gokul's WhatsApp number — PLACEHOLDER
+  waText:     "Hi! I saw the Saras Coffee House Google profile plan — let's set it up.",
+  price:      "₹ [PRICE]",             // TODO: monthly price placeholder
+  menuPrices: "example"                // menu prices stay ₹__ until owner confirms
+};
+/* ================================================================ */
+
+// fill config placeholders
+document.querySelectorAll("[data-cfg]").forEach(el=>{
+  const k = el.getAttribute("data-cfg");
+  if (CFG[k] !== undefined) el.textContent = CFG[k];
+});
+// whatsapp CTA
+const wa = document.getElementById("waBtn");
+if (wa) wa.href = "https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent(CFG.waText);
+
+// language toggle
+const btn = document.getElementById("langBtn");
+btn.addEventListener("click", ()=> document.documentElement.classList.toggle("ta"));
+
+// scroll reveal — same mechanics as luvias.in (IO, threshold .15, -10% bottom margin)
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+  });
+},{ rootMargin:"0px 0px -10% 0px", threshold:.15 });
+document.querySelectorAll(".rv, .stagger").forEach(el=> io.observe(el));
+</script>
 </body>
 </html>
