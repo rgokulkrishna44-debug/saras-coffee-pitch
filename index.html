@@ -4,42 +4,40 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Saaras Coffee House — Your Google Profile, Before &amp; After</title>
-<meta name="description" content="What a Google Business Profile does, what your neighbours are doing, and how Saaras Coffee House's profile will look once fully set up.">
+<meta name="description" content="What a Google Business Profile does, what your neighbours are doing, and how to claim and set up yours.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
 <style>
-/* ============ CONFIG-DRIVEN BRAND TOKENS ============ */
 :root{
   --brown:#3d2415; --brown2:#5c3a22; --cream:#faf3e7; --paper:#fffdf8;
   --gold:#c08a4a; --accent:#b4552d; --ink:#2b1d12; --mut:#8a7360;
   --line:#e8dcc8; --good:#2e7d4f; --bad:#b3402f;
-  /* motion tokens reused from luvias.in */
   --ease:cubic-bezier(.2,.7,.2,1);
   --spring:cubic-bezier(.34,1.56,.64,1);
   --serif:Georgia,'Times New Roman',serif;
   --sans:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
-.wrap{max-width:430px;margin:0 auto;padding:0 18px}
-section{padding:48px 0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding-bottom:78px}
 h1,h2,h3,.serif{font-family:var(--serif)}
 .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
 h2{font-size:27px;line-height:1.2;margin-bottom:14px}
 .sub{color:var(--mut);font-size:15px}
 a{color:var(--accent)}
-.lang-toggle{position:fixed;top:14px;right:14px;z-index:60;background:var(--brown);color:var(--cream);border:none;border-radius:20px;padding:10px 16px;font-size:13px;font-weight:600;min-height:44px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
-html.ta [data-en]{display:none}
-html:not(.ta) [data-ta]{display:none}
+.lang-toggle{position:fixed;top:14px;right:14px;z-index:70;background:var(--brown);color:var(--cream);border:none;border-radius:20px;padding:10px 16px;font-size:13px;font-weight:600;min-height:44px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.sidenav{display:none}
 
 /* ---------- hero ---------- */
 .hero{background:linear-gradient(160deg,var(--brown) 0%,var(--brown2) 60%,#7a4a28 100%);color:var(--cream);padding:76px 0 58px;text-align:center}
 .hero .eyebrow{color:var(--gold)}
 .hero h1{font-size:32px;line-height:1.22;margin:12px 0 16px}
-.hero p{font-size:16px;color:#e8d9c4;max-width:330px;margin:0 auto}
+.hero p{font-size:16px;color:#e8d9c4;max-width:340px;margin:0 auto}
 .bean{font-size:36px;margin-bottom:8px;animation:float 6s ease-in-out infinite}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 
-/* ---------- cards / tags ---------- */
+/* ---------- layout ---------- */
+.wrap{max-width:430px;margin:0 auto;padding:0 18px}
+section{padding:48px 0}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 2px 14px rgba(61,36,21,.07);transition:transform .35s var(--spring),box-shadow .35s}
 .card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(61,36,21,.12)}
 .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;padding:5px 12px;border-radius:20px;margin-bottom:14px}
@@ -50,13 +48,13 @@ html:not(.ta) [data-ta]{display:none}
 .tag.example{background:#fdf0d5;color:#8a6a1f}
 .tag.gap{background:#fbe4e0;color:var(--bad)}
 
-/* ---------- section 1: four lines ---------- */
+/* ---------- four lines ---------- */
 .four{display:grid;gap:10px;margin-top:18px}
 .four div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px 16px;font-size:15px;display:flex;gap:12px;align-items:flex-start}
 .four .n{font-family:var(--serif);color:var(--gold);font-size:20px;min-width:24px}
 .four b{color:var(--brown)}
 
-/* ---------- competitor table ---------- */
+/* ---------- tables ---------- */
 .tbl-wrap{overflow-x:auto;margin-top:6px;border-radius:14px;border:1px solid var(--line);background:var(--paper)}
 table.cmp{width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px}
 table.cmp th,table.cmp td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
@@ -72,11 +70,11 @@ table.cmp thead th.yours{background:var(--good)}
 .tbl-note{font-size:12px;color:var(--mut);margin-top:10px}
 .tbl-note a{font-weight:600}
 
-/* ---------- side by side: phone frames ---------- */
+/* ---------- phone frames ---------- */
 .frames{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;margin:0 -18px;padding-left:18px;padding-right:18px;scrollbar-width:none}
 .frames::-webkit-scrollbar{display:none}
 .frame-col{scroll-snap-align:center;flex:0 0 300px}
-.frame-tag{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;padding:0 4px}
+.frame-tag{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;padding:0 4px;gap:8px}
 .frame-tag b{font-size:14px}
 .frame-tag span{font-size:11px;color:var(--mut)}
 .phone{background:#1c1410;border-radius:38px;padding:11px;box-shadow:0 16px 36px rgba(0,0,0,.28);position:relative}
@@ -86,7 +84,6 @@ table.cmp thead th.yours{background:var(--good)}
 .shead h4{font-family:var(--serif);font-size:17px;font-weight:600}
 .shead .rate{font-size:12px;color:#e8d9c4;margin-top:4px}
 .shead .stars{color:var(--gold);letter-spacing:1px}
-.sbody{padding:0}
 .srow{display:flex;gap:8px;padding:12px 14px;border-bottom:1px solid #f0e8d8;flex-wrap:wrap}
 .sbtn{flex:1;min-width:64px;text-align:center;border:1px solid var(--line);border-radius:16px;padding:9px 4px;font-size:11px;font-weight:600;background:#fff;color:var(--ink)}
 .sbtn.hot{background:var(--brown);color:#fff;border-color:var(--brown)}
@@ -110,11 +107,33 @@ table.cmp thead th.yours{background:var(--good)}
 .snote{padding:10px 14px;font-size:10.5px;color:var(--mut);background:#faf6ee}
 .scroll-hint{text-align:center;font-size:11px;color:var(--mut);margin-top:2px;letter-spacing:.08em}
 
-/* what changed checklist */
-.changed{display:grid;gap:8px;margin-top:18px}
+/* changed checklist */
+.changed{display:grid;gap:8px}
 .changed label{display:flex;gap:10px;padding:10px 14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;font-size:14px;cursor:pointer;align-items:flex-start;min-height:44px}
 .changed input{width:18px;height:18px;margin-top:2px;accent-color:var(--brown);flex-shrink:0}
 .changed .d{color:var(--mut);font-size:12px;display:block}
+
+/* ---------- claim section ---------- */
+.claim-steps{display:grid;gap:12px;margin-top:16px}
+.cstep{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.cstep .cn{font-family:var(--serif);color:var(--gold);font-size:15px;font-weight:700;letter-spacing:.05em}
+.cstep h3{font-size:17px;margin:4px 0 8px}
+.cstep p,.cstep li{font-size:14px}
+.cstep ul{padding-left:20px;margin-top:8px}
+.cstep li{margin-bottom:5px}
+.shotcard{background:#fffdf8;border:2px dashed var(--gold);border-radius:14px;padding:18px;margin-top:14px}
+.shotcard h4{font-family:var(--serif);font-size:16px;margin-bottom:8px}
+.shotcard ol{padding-left:20px;font-size:14px}
+.shotcard li{margin-bottom:6px}
+.shotcard .printrow{margin-top:12px;display:flex;gap:10px}
+.mini-btn{border:1px solid var(--brown);background:var(--brown);color:#fff;border-radius:14px;padding:11px 18px;font-size:14px;font-weight:600;min-height:44px;cursor:pointer;font-family:var(--sans)}
+.mini-btn.ghost{background:#fff;color:var(--brown)}
+.mistakes{background:#fbe4e0;border:1px solid #ecc9c2;border-radius:14px;padding:16px 18px;margin-top:14px}
+.mistakes h3{font-size:16px;color:var(--bad);margin-bottom:8px}
+.mistakes ul{padding-left:20px;font-size:14px}
+.mistakes li{margin-bottom:5px}
+.note-src{font-size:12px;color:var(--mut)}
+.note-src a{font-weight:600}
 
 /* ---------- unique ---------- */
 .tagline{font-family:var(--serif);font-size:25px;line-height:1.35;color:var(--brown);background:var(--paper);border-left:4px solid var(--gold);padding:18px 20px;border-radius:0 14px 14px 0;margin:18px 0}
@@ -124,15 +143,13 @@ table.cmp thead th.yours{background:var(--good)}
 .where{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .where span{background:var(--paper);border:1px solid var(--gold);color:var(--brown2);border-radius:20px;padding:8px 14px;font-size:13px;font-weight:600}
 
-/* ---------- setup steps ---------- */
+/* ---------- steps / offer ---------- */
 .steps{counter-reset:s;display:grid;gap:10px}
 .steps div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:13px 14px 13px 50px;position:relative;font-size:14px}
 .steps div::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .steps .t{color:var(--mut);font-size:12px;display:block;margin-bottom:2px}
 .weekly{background:var(--brown);color:var(--cream);border-radius:14px;padding:16px 18px;margin-top:16px;font-size:14px;text-align:center}
 .weekly b{color:var(--gold)}
-
-/* ---------- offer ---------- */
 .offer{background:linear-gradient(150deg,var(--brown),var(--brown2));color:var(--cream);border-radius:20px;padding:30px 22px;text-align:center}
 .offer h2{color:var(--cream)}
 .offer p{color:#e8d9c4;font-size:15px;margin:10px 0 18px}
@@ -142,6 +159,60 @@ table.cmp thead th.yours{background:var(--good)}
 .wa-btn:active{transform:scale(.97)}
 .fine{font-size:12px;color:#cbb89e;margin-top:14px}
 .foot{text-align:center;font-size:11px;color:var(--mut);padding:26px 0 40px}
+.vs{text-align:center;font-family:var(--serif);font-size:22px;color:var(--accent);margin:8px 0}
+.vs small{display:block;font-family:var(--sans);font-size:12px;color:var(--mut);letter-spacing:.1em}
+
+/* ---------- sticky bottom bar (mobile) ---------- */
+.bottombar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(250,243,231,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);z-index:55}
+.bottombar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:16px;padding:14px;font-weight:700;font-size:15px;text-decoration:none;min-height:48px}
+.bottombar .call{background:var(--brown);color:#fff}
+.bottombar .wa2{background:#25d366;color:#fff}
+
+/* ---------- desktop ---------- */
+@media(min-width:960px){
+  body{padding-bottom:0}
+  .bottombar{display:none}
+  .wrap{max-width:1140px}
+  section{padding:60px 0}
+  h2{font-size:32px}
+  .hero h1{font-size:40px}
+  .hero p{font-size:17px}
+  /* side-by-side comparison: frames row + sticky checklist */
+  .compare{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}
+  .frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;overflow:visible;margin:0;padding:0}
+  .frames::-webkit-scrollbar{display:none}
+  .frame-col{flex:none;scroll-snap-align:none;min-width:0}
+  .phone{max-width:320px;margin:0 auto}
+  .screen{min-height:520px}
+  .changed-card{position:sticky;top:24px}
+  .scroll-hint{display:none}
+  /* claim steps two-col */
+  .claim-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .claim-grid .cstep.wide{grid-column:1/-1}
+  /* four lines 2x2 */
+  .four{grid-template-columns:1fr 1fr}
+  /* why 2 col */
+  .why{grid-template-columns:1fr 1fr}
+  /* tables can breathe */
+  table.cmp{font-size:13px}
+  table.cmp td,table.cmp th{padding:12px 14px}
+}
+@media(min-width:1280px){
+  .wrap{max-width:1240px}
+}
+
+/* ---------- sticky side nav (laptop) ---------- */
+@media(min-width:1100px){
+  body{padding-left:210px}
+  .sidenav{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:200px;background:var(--paper);border-right:1px solid var(--line);padding:28px 16px;z-index:60;overflow-y:auto}
+  .sidenav .brand{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--brown);line-height:1.2;padding:0 10px}
+  .sidenav .brand small{display:block;font-family:var(--sans);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-top:5px;font-weight:600}
+  .sidenav nav{margin-top:22px;display:flex;flex-direction:column;gap:2px}
+  .sidenav a{display:block;padding:10px;border-radius:10px;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;border-left:3px solid transparent}
+  .sidenav a:hover{background:var(--cream);color:var(--brown)}
+  .sidenav a.on{color:var(--accent);border-left-color:var(--accent);background:var(--cream)}
+  .wrap{max-width:min(1040px,calc(100vw - 230px))}
+}
 
 /* ---------- scroll reveal (motion reused from luvias.in) ---------- */
 .rv{opacity:0;transform:translateY(36px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
@@ -163,26 +234,48 @@ table.cmp thead th.yours{background:var(--good)}
   .bean{animation:none}
   .card:hover{transform:none}
 }
-@media(min-width:431px){body{background:#e9dfcd}.wrap{box-shadow:0 0 40px rgba(0,0,0,.08);background:var(--cream);min-height:100vh}}
+@media print{
+  body{padding-bottom:0}
+  .bottombar,.lang-toggle,.hero,.sidenav,.foot,.no-print{display:none!important}
+  .wrap{max-width:none;padding:0}
+  section{padding:12px 0}
+  .shotcard{border:2px solid #000}
+  .rv,.stagger>*{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
 
 <button class="lang-toggle" id="langBtn" type="button">தமிழ் / EN</button>
 
+<!-- sticky side nav — laptop only -->
+<aside class="sidenav">
+  <div class="brand" data-en="Saaras Coffee House" data-ta="Saaras Coffee House">Saaras Coffee House<small data-en="Google profile · before &amp; after" data-ta="Google profile · முன் &amp; பின்">Google profile · before &amp; after</small></div>
+  <nav>
+    <a href="#s1" data-en="01 · What it does" data-ta="01 · என்னpandrom">01 · What it does</a>
+    <a href="#s2" data-en="02 · Neighbours" data-ta="02 · அண்டை வீட்டார்">02 · Neighbours</a>
+    <a href="#s2b" data-en="02b · The difference" data-ta="02b · வித்தியாசம்">02b · The difference</a>
+    <a href="#s3" data-en="03 · Side by side" data-ta="03 · ஒப்பீடு">03 · Side by side</a>
+    <a href="#s4" data-en="04 · What’s unique" data-ta="04 · Unique">04 · What’s unique</a>
+    <a href="#s5" data-en="05 · How to claim" data-ta="05 · Claim">05 · How to claim</a>
+    <a href="#s6" data-en="06 · Setup plan" data-ta="06 · Setup">06 · Setup plan</a>
+    <a href="#s7" data-en="The offer" data-ta="Offer">The offer</a>
+  </nav>
+</aside>
+
 <!-- ================= HERO ================= -->
 <header class="hero">
   <div class="bean">☕</div>
   <div class="eyebrow" data-en="For Saaras Coffee House · T Nagar, Ramanathapuram" data-ta="Saaras Coffee House-க்கு · T Nagar, Ramanathapuram">For Saaras Coffee House · T Nagar, Ramanathapuram</div>
   <h1 data-en="Your Google profile today vs after we set it up." data-ta="இன்னைக்கு உங்கள் Google profile vs நாம setup பண்ணிய பிறகு.">Your Google profile today vs after we set it up.</h1>
-  <p data-en="4 minutes. What it does, what your neighbours do, and exactly how yours will look — all real, nothing hidden."
-     data-ta="4 நிமிஷம். இது உங்களுக்கு என்னpandrom, அண்டை வீட்டார் என்ன செய்றாங்க, உங்க profile எப்படி இருக்கும் — எல்லாம் real.">4 minutes. What it does, what your neighbours do, and exactly how yours will look — all real, nothing hidden.</p>
+  <p data-en="4 minutes. What it does, what your neighbours do, how to claim it — and exactly how yours will look. All real, nothing hidden."
+     data-ta="4 நிமிஷம். இது என்னpandrom, அண்டை வீட்டார் என்ன செய்றாங்க, claim பண்ணது எப்படி, உங்க profile எப்படி இருக்கும் — எல்லாம் real.">4 minutes. What it does, what your neighbours do, how to claim it — and exactly how yours will look. All real, nothing hidden.</p>
 </header>
 
 <div class="wrap">
 
 <!-- ================= 1. WHAT THIS DOES ================= -->
-<section>
+<section id="s1">
   <div class="eyebrow rv" data-en="01 · What this does for you" data-ta="01 · இது உங்களுக்கு என்னpandrom">01 · What this does for you</div>
   <h2 class="rv d1" data-en="Your free shopfront on Google" data-ta="Google-ல உங்க free shop">Your free shopfront on Google</h2>
   <p class="sub rv d2" data-en="A Google Business Profile is the listing people see on Google Maps and Search when they look for coffee nearby. Four plain things it does for you:"
@@ -195,8 +288,8 @@ table.cmp thead th.yours{background:var(--good)}
   </div>
 </section>
 
-<!-- ================= 2. COMPETITORS ================= -->
-<section>
+<!-- ================= 2. NEIGHBOURS ================= -->
+<section id="s2">
   <div class="eyebrow rv" data-en="02 · What your neighbours are doing" data-ta="02 · உங்கள் அண்டை வீட்டார்">02 · What your neighbours are doing</div>
   <h2 class="rv d1" data-en="Four coffee shops near you, on the record" data-ta="உங்களுக்கு அருகில 4 coffee shops, on record">Four coffee shops near you, on the record</h2>
   <p class="sub rv d2" data-en="Real data pulled from their public Google listings (Dec 2026). We're showing this fairly — they're doing well, and you can too."
@@ -239,7 +332,7 @@ table.cmp thead th.yours{background:var(--good)}
 </section>
 
 <!-- ================= 2b. THEIRS vs YOURS ================= -->
-<section>
+<section id="s2b">
   <div class="eyebrow rv" data-en="02b · The difference" data-ta="02b · வித்தியாசம்">02b · The difference</div>
   <h2 class="rv d1" data-en="Theirs vs yours — side by side" data-ta="அவங்களோட vs உங்களோட — side by side">Theirs vs yours — side by side</h2>
   <p class="sub rv d2" data-en="Same street. Same customers. A completely different profile — because we set yours up around what you actually are, not a template."
@@ -301,116 +394,118 @@ table.cmp thead th.yours{background:var(--good)}
   <p class="tbl-note rv"><i>YOURS column = example content after setup. We never inflate your rating or review count — those grow only from real customers.</i></p>
 </section>
 
-<div class="vs" style="text-align:center;font-family:var(--serif);font-size:22px;color:var(--accent);margin:8px 0">↓<br><small style="font-family:var(--sans);font-size:12px;color:var(--mut);letter-spacing:.1em">NOW THE PART THAT MATTERS</small></div>
+<div class="vs"><small data-en="NOW THE PART THAT MATTERS" data-ta="இப்போ important-பாNدهم">NOW THE PART THAT MATTERS</small></div>
 
 <!-- ================= 3. SIDE BY SIDE ================= -->
-<section>
+<section id="s3">
   <div class="eyebrow rv" data-en="03 · The comparison" data-ta="03 · Comparison">03 · The comparison</div>
-  <h2 class="rv d1" data-en="Three phones. Swipe to compare." data-ta="3 phones. Swipe பண்ணு.">Three phones. Swipe to compare.</h2>
+  <h2 class="rv d1" data-en="Three profiles. Compare them." data-ta="3 profiles. Compare பண்ணுங்க.">Three profiles. Compare them.</h2>
   <p class="sub rv d2" data-en="Frame A is what a strong competitor profile looks like today. Frame B is your real listing right now. Frame C is yours after setup — example content, clearly labelled."
      data-ta="Frame A-n strong competitor profile, Frame B ungaloda real listing, Frame C setup seyyumpothu — ellam example content-ah dual lam.">Frame A is what a strong competitor profile looks like today. Frame B is your real listing right now. Frame C is yours after setup — example content, clearly labelled.</p>
 
-  <div class="frames stagger" id="frames">
-    <!-- FRAME A: typical competitor -->
-    <div class="frame-col">
-      <div class="frame-tag"><b data-en="A · Competitor today" data-ta="A · Competitor இப்போ">A · Competitor today</b><span>example layout</span></div>
-      <div class="phone"><div class="screen">
-        <div class="shead">
-          <h4>Bistro &amp; Co <span class="stars">★★★★★</span></h4>
-          <div class="rate">4.6 · 1,800+ reviews · Café · Trichy Rd</div>
-        </div>
-        <div class="srow">
-          <div class="sbtn hot">📞 Call</div><div class="sbtn">🧭 Directions</div>
-          <div class="sbtn">🌐 Website</div><div class="sbtn">📅 Reserve</div>
-        </div>
-        <div class="sdesc">Cozy café on Trichy Road — brunch, cocktails, family dining and order-online. Open for lunch and dinner.</div>
-        <div class="schips"><span class="schip">Dine-in</span><span class="schip">Reserve</span><span class="schip">Order online</span><span class="schip">Parking</span></div>
-        <div class="smenu">
-          <div class="smi"><span>Weekend Brunch</span><span class="spr">₹___</span></div>
-          <div class="smi"><span>Pizza / Pasta</span><span class="spr">₹___</span></div>
-          <div class="smi"><span>Mocktails</span><span class="spr">₹___</span></div>
-        </div>
-        <div class="spost"><div class="pm">Owner post · this week</div>Weekend brunch combo — reserve your table ☕</div>
-        <div class="sqa"><b>Q: Do you take reservations?</b><span>A: Yes — use the Reserve button or call ahead.</span></div>
-        <div class="snote">Public facts only. Menu items/prices are illustrative placeholders.</div>
-      </div></div>
+  <div class="compare">
+    <div class="frames stagger" id="frames">
+      <!-- FRAME A -->
+      <div class="frame-col">
+        <div class="frame-tag"><b data-en="A · Competitor today" data-ta="A · Competitor இப்போ">A · Competitor today</b><span>example layout</span></div>
+        <div class="phone"><div class="screen">
+          <div class="shead">
+            <h4>Bistro &amp; Co <span class="stars">★★★★★</span></h4>
+            <div class="rate">4.6 · 1,800+ reviews · Café · Trichy Rd</div>
+          </div>
+          <div class="srow">
+            <div class="sbtn hot">📞 Call</div><div class="sbtn">🧭 Directions</div>
+            <div class="sbtn">🌐 Website</div><div class="sbtn">📅 Reserve</div>
+          </div>
+          <div class="sdesc">Cozy café on Trichy Road — brunch, cocktails, family dining and order-online. Open for lunch and dinner.</div>
+          <div class="schips"><span class="schip">Dine-in</span><span class="schip">Reserve</span><span class="schip">Order online</span><span class="schip">Parking</span></div>
+          <div class="smenu">
+            <div class="smi"><span>Weekend Brunch</span><span class="spr">₹___</span></div>
+            <div class="smi"><span>Pizza / Pasta</span><span class="spr">₹___</span></div>
+            <div class="smi"><span>Mocktails</span><span class="spr">₹___</span></div>
+          </div>
+          <div class="spost"><div class="pm">Owner post · this week</div>Weekend brunch combo — reserve your table ☕</div>
+          <div class="sqa"><b>Q: Do you take reservations?</b><span>A: Yes — use the Reserve button or call ahead.</span></div>
+          <div class="snote">Public facts only. Menu items/prices are illustrative placeholders.</div>
+        </div></div>
+      </div>
+
+      <!-- FRAME B -->
+      <div class="frame-col">
+        <div class="frame-tag"><b data-en="B · Saaras today (real)" data-ta="B · Saaras இப்போ (real)">B · Saaras today (real)</b><span>live listing</span></div>
+        <div class="phone"><div class="screen">
+          <div class="shead">
+            <h4>Saaras coffee house</h4>
+            <div class="rate"><span class="stars">★★★★☆</span> 4.0 · 5 reviews · 23 photos</div>
+          </div>
+          <div class="srow">
+            <div class="sbtn">🧭 Directions</div><div class="sbtn">🛒 Order online</div>
+          </div>
+          <div class="smiss">No phone number — customers can't call</div>
+          <div class="smiss">No website — nowhere to send them</div>
+          <div class="smiss">No description — Google shows nothing about you</div>
+          <div class="smiss">No menu, no posts, no Q&amp;A</div>
+          <div class="smiss">1★ review unanswered — hurts trust</div>
+          <div class="sok">Hours are live: daily 6:15 AM – 9:30 PM</div>
+          <div class="sok">4 of 5 reviews are positive — the shop is good</div>
+          <div class="snote">All facts verified from the live Google listing, Dec 2026.</div>
+        </div></div>
+      </div>
+
+      <!-- FRAME C -->
+      <div class="frame-col">
+        <div class="frame-tag"><b data-en="C · Saaras after setup" data-ta="C · Saaras setup-aana apram">C · Saaras after setup</b><span class="tag example" style="margin:0;padding:3px 9px">example content</span></div>
+        <div class="phone"><div class="screen">
+          <div class="shead">
+            <h4>Saaras Coffee House <span class="stars">★★★★☆</span></h4>
+            <div class="rate">4.0 · 5 reviews · Coffee shop · Tea house · Café</div>
+          </div>
+          <div class="srow">
+            <div class="sbtn hot">📞 Call</div><div class="sbtn">🧭 Directions</div>
+            <div class="sbtn">💬 WhatsApp</div><div class="sbtn">🌐 Website</div>
+          </div>
+          <div class="sdesc">Filter kaapi, bun maska &amp; badham milk — that's the combo Ramanathapuram keeps coming back for. T Nagar's own coffee stop on the Trichy Road stretch, serving strong filter coffee, everyday chai and quick snacks from early morning till night. Budget-friendly, veg-safe, quiet enough to talk. Open daily 6:15 AM – 9:30 PM.</div>
+          <div class="schips"><span class="schip">Dine-in</span><span class="schip">Takeaway</span><span class="schip">UPI</span><span class="schip">Seating</span><span class="schip">Open till 9:30 PM</span></div>
+          <div class="smenu">
+            <div class="smi"><span>Filter Coffee</span><span class="spr">₹__</span></div>
+            <div class="smi"><span>Bun Maska + Badham Milk ★</span><span class="spr">₹__</span></div>
+            <div class="smi"><span>Tea / Chai</span><span class="spr">₹__</span></div>
+            <div class="smi"><span>Veg Sandwich</span><span class="spr">₹__</span></div>
+            <div class="smi"><span>Signature Combo</span><span class="spr">₹__</span></div>
+          </div>
+          <div class="spost"><div class="pm">Weekly post · example</div>New here? Start with our signature: filter kaapi + bun maska with badham milk ☕</div>
+          <div class="sqa"><b>Q: What are your must-try items?</b><span>A: Filter coffee with bun maska and badham milk — our signature combo.</span></div>
+          <div class="sqa"><b>Q: Do you serve filter coffee all day?</b><span>A: Yes — 6:15 AM to 9:30 PM, every day.</span></div>
+          <div class="sok" style="border-bottom:none">Owner reply (example): "Vanakkam, we're sorry about the wait — that's not our standard. Please visit again or message us so we can make it right."</div>
+          <div class="snote">Rating &amp; review count unchanged — we never fake numbers. Prices are placeholders until you confirm your menu.</div>
+        </div></div>
+      </div>
     </div>
 
-    <!-- FRAME B: Saaras today -->
-    <div class="frame-col">
-      <div class="frame-tag"><b data-en="B · Saaras today (real)" data-ta="B · Saaras இப்போ (real)">B · Saaras today (real)</b><span>live listing</span></div>
-      <div class="phone"><div class="screen">
-        <div class="shead">
-          <h4>Saaras coffee house</h4>
-          <div class="rate"><span class="stars">★★★★☆</span> 4.0 · 5 reviews · 23 photos</div>
-        </div>
-        <div class="srow">
-          <div class="sbtn">🧭 Directions</div><div class="sbtn">🛒 Order online</div>
-        </div>
-        <div class="smiss">No phone number — customers can't call</div>
-        <div class="smiss">No website — nowhere to send them</div>
-        <div class="smiss">No description — Google shows nothing about you</div>
-        <div class="smiss">No menu, no posts, no Q&amp;A</div>
-        <div class="smiss">1★ review unanswered — hurts trust</div>
-        <div class="sok">Hours are live: daily 6:15 AM – 9:30 PM</div>
-        <div class="sok">4 of 5 reviews are positive — the shop is good</div>
-        <div class="snote">All facts verified from the live Google listing, Dec 2026.</div>
-      </div></div>
-    </div>
-
-    <!-- FRAME C: Saras after -->
-    <div class="frame-col">
-      <div class="frame-tag"><b data-en="C · Saaras after setup" data-ta="C · Saaras setup-aana apram">C · Saaras after setup</b><span class="tag example" style="margin:0;padding:3px 9px">example content</span></div>
-      <div class="phone"><div class="screen">
-        <div class="shead">
-          <h4>Saaras Coffee House <span class="stars">★★★★☆</span></h4>
-          <div class="rate">4.0 · 5 reviews · Coffee shop · Tea house · Café</div>
-        </div>
-        <div class="srow">
-          <div class="sbtn hot">📞 Call</div><div class="sbtn">🧭 Directions</div>
-          <div class="sbtn">💬 WhatsApp</div><div class="sbtn">🌐 Website</div>
-        </div>
-        <div class="sdesc">Filter kaapi, bun maska &amp; badham milk — that's the combo Ramanathapuram keeps coming back for. T Nagar's own coffee stop on the Trichy Road stretch, serving strong filter coffee, everyday chai and quick snacks from early morning till night. Budget-friendly, veg-safe, quiet enough to talk. Open daily 6:15 AM – 9:30 PM.</div>
-        <div class="schips"><span class="schip">Dine-in</span><span class="schip">Takeaway</span><span class="schip">UPI</span><span class="schip">Seating</span><span class="schip">Open till 9:30 PM</span></div>
-        <div class="smenu">
-          <div class="smi"><span>Filter Coffee</span><span class="spr">₹__</span></div>
-          <div class="smi"><span>Bun Maska + Badham Milk ★</span><span class="spr">₹__</span></div>
-          <div class="smi"><span>Tea / Chai</span><span class="spr">₹__</span></div>
-          <div class="smi"><span>Veg Sandwich</span><span class="spr">₹__</span></div>
-          <div class="smi"><span>Signature Combo</span><span class="spr">₹__</span></div>
-        </div>
-        <div class="spost"><div class="pm">Weekly post · example</div>New here? Start with our signature: filter kaapi + bun maska with badham milk ☕</div>
-        <div class="sqa"><b>Q: What are your must-try items?</b><span>A: Filter coffee with bun maska and badham milk — our signature combo.</span></div>
-        <div class="sqa"><b>Q: Do you serve filter coffee all day?</b><span>A: Yes — 6:15 AM to 9:30 PM, every day.</span></div>
-        <div class="sok" style="border-bottom:none">Owner reply (example): "Vanakkam, we're sorry about the wait — that's not our standard. Please visit again or message us so we can make it right."</div>
-        <div class="snote">Rating &amp; review count unchanged — we never fake numbers. Prices are placeholders until you confirm your menu.</div>
-      </div></div>
+    <!-- changed checklist (sticky on desktop) -->
+    <div class="card changed-card rv">
+      <span class="tag after">WHAT CHANGED</span>
+      <div class="changed stagger" id="changed">
+        <label><input type="checkbox"><span>Phone + WhatsApp buttons added<span class="d">Customers can finally call and message you</span></span></label>
+        <label><input type="checkbox"><span>Website link added<span class="d">One-tap path to your own page</span></span></label>
+        <label><input type="checkbox"><span>Description written<span class="d">Keyword-rich: filter kaapi, bun maska, badham milk, T Nagar, Ramanathapuram</span></span></label>
+        <label><input type="checkbox"><span>Secondary categories added<span class="d">Tea house + Café — appears in more searches</span></span></label>
+        <label><input type="checkbox"><span>Menu with real prices<span class="d">Google shows your items inside the listing</span></span></label>
+        <label><input type="checkbox"><span>Weekly posts begin<span class="d">Profile looks alive — Google rewards active profiles</span></span></label>
+        <label><input type="checkbox"><span>8 questions answered<span class="d">Parking, filter coffee timing, must-try items…</span></span></label>
+        <label><input type="checkbox"><span>The 1★ review gets a calm reply<span class="d">Within 24 hours, offline follow-up offered</span></span></label>
+        <label><input type="checkbox"><span>15-photo shoot list + QR review card<span class="d">Fresh photos monthly + counter card for happy customers</span></span></label>
+        <label><input type="checkbox"><span>Review replies every week<span class="d">We draft, you approve — 10 min/week total</span></span></label>
+      </div>
     </div>
   </div>
   <p class="scroll-hint">◂ swipe ▸</p>
-
-  <!-- what changed -->
-  <div class="card rv" style="margin-top:8px">
-    <span class="tag after">WHAT CHANGED</span>
-    <div class="changed stagger" id="changed">
-      <label><input type="checkbox"><span>Phone + WhatsApp buttons added<span class="d">Customers can finally call and message you</span></span></label>
-      <label><input type="checkbox"><span>Website link added<span class="d">One-tap path to your own page</span></span></label>
-      <label><input type="checkbox"><span>Description written<span class="d">Keyword-rich: filter kaapi, bun maska, badham milk, T Nagar, Ramanathapuram</span></span></label>
-      <label><input type="checkbox"><span>Secondary categories added<span class="d">Tea house + Café — appears in more searches</span></span></label>
-      <label><input type="checkbox"><span>Menu with real prices<span class="d">Google shows your items inside the listing</span></span></label>
-      <label><input type="checkbox"><span>Weekly posts begin<span class="d">Profile looks alive — Google rewards active profiles</span></span></label>
-      <label><input type="checkbox"><span>8 questions answered<span class="d">Parking, filter coffee timing, must-try items…</span></span></label>
-      <label><input type="checkbox"><span>The 1★ review gets a calm reply<span class="d">Within 24 hours, offline follow-up offered</span></span></label>
-      <label><input type="checkbox"><span>15-photo shoot list + QR review card<span class="d">Fresh photos monthly + counter card for happy customers</span></span></label>
-      <label><input type="checkbox"><span>Review replies every week<span class="d">We draft, you approve — 10 min/week total</span></span></label>
-    </div>
-  </div>
 </section>
 
-<div class="vs" style="text-align:center;font-family:var(--serif);font-size:22px;color:var(--accent);margin:8px 0">↓<br><small style="font-family:var(--sans);font-size:12px;color:var(--mut);letter-spacing:.1em">WHY YOURS WILL BE DIFFERENT</small></div>
+<div class="vs"><small data-en="WHY YOURS WILL BE DIFFERENT" data-ta="உங்கது ஏன் வித்தியாசமா இருக்கும்">WHY YOURS WILL BE DIFFERENT</small></div>
 
 <!-- ================= 4. UNIQUE ================= -->
-<section>
+<section id="s4">
   <div class="eyebrow rv" data-en="04 · What makes yours unique" data-ta="04 · உங்க uniqueness">04 · What makes yours unique</div>
   <h2 class="rv d1" data-en="You don't out-spend them. You own a niche none of them claim." data-ta="Avalangalai vida spend seiyavendum. Neenga oru niche-ah own seiyavum — avangaala claim pannala.">You don't out-spend them. You own a niche none of them claim.</h2>
 
@@ -429,31 +524,148 @@ table.cmp thead th.yours{background:var(--good)}
   </div>
 </section>
 
-<div class="vs" style="text-align:center;font-family:var(--serif);font-size:22px;color:var(--accent);margin:8px 0">↓<br><small style="font-family:var(--sans);font-size:12px;color:var(--mut);letter-spacing:.1em">HOW WE SET IT UP</small></div>
+<div class="vs"><small data-en="HOW TO CLAIM YOUR BUSINESS" data-ta="உங்கள் business-ஐ claim பண்ணது எப்படி">HOW TO CLAIM YOUR BUSINESS</small></div>
 
-<!-- ================= 5. SETUP ================= -->
-<section>
-  <div class="eyebrow rv" data-en="05 · How we set it up" data-ta="05 · எப்படி set பண்ணுவோம்">05 · How we set it up</div>
-  <h2 class="rv d1" data-en="5 steps. One sitting with you." data-ta="5 steps. Ungal oru sitting-la ellam mudiyum.">5 steps. One sitting with you.</h2>
+<!-- ================= 5. HOW TO CLAIM ================= -->
+<section id="s5">
+  <div class="eyebrow rv" data-en="05 · How to claim it — step by step" data-ta="05 · Claim பண்ணது எப்படி — step-by-step">05 · How to claim it — step by step</div>
+  <h2 class="rv d1" data-en="Claiming your Google Business Profile" data-ta="உங்க Google Business Profile-ஐ claim பண்ணது">Claiming your Google Business Profile</h2>
+  <p class="sub rv d2" data-en="This follows Google's own steps. Verification options are chosen by Google — you can't pick, but we'll walk you through whichever it offers."
+     data-ta="இது Google-ோட own steps. Verification options-ஐ Google தான் choose பண்ணும் — நீங்க pick பண்ண முடியாது, whichever adhu-vandhaal-nam ellam walk pannuvom.">This follows Google's own steps. Verification options are chosen by Google — you can't pick, but we'll walk you through whichever it offers.</p>
+  <p class="note-src rv">Sources: <a href="https://support.google.com/business/answer/2911778" target="_blank">Add or claim your Business Profile</a> · <a href="https://support.google.com/business/answer/7107242" target="_blank">Verify your business on Google</a> · <a href="https://support.google.com/business/answer/14271705" target="_blank">Video verification requirements</a></p>
+
+  <div class="claim-grid">
+    <div class="cstep rv">
+      <div class="cn">STEP A</div>
+      <h3 data-en="Use a Google account you'll keep" data-ta="நீங்க long-term வைத்திருக்குற Google account">Use a Google account you'll keep</h3>
+      <p data-en="The owner should use a Google account he controls long term — ideally a dedicated one like saarascoffeehouse@gmail.com — not a shop employee's personal account. If the employee leaves, the profile shouldn't leave with them." data-ta="Owner long-term-ஆ handle பண்ணுற Google account use பண்ணணும் — employee-ோட personal account-உம் வேண்டாம். Employee போனால் profile-உம் போகக் கூடாது.">The owner should use a Google account he controls long term — ideally a dedicated one like <b>saarascoffeehouse@gmail.com</b> — not a shop employee's personal account. If the employee leaves, the profile shouldn't leave with them.</p>
+    </div>
+
+    <div class="cstep rv">
+      <div class="cn">STEP B</div>
+      <h3 data-en="Find your listing and tap Claim" data-ta="உங்க listing-ஐ கண்டு Claim பண்ணுங்க">Find your listing and tap Claim</h3>
+      <p data-en="On Google Maps (or google.com), search the shop name + city — &quot;Saaras coffee house Ramanathapuram&quot;. Open the listing and tap Claim this business, then Manage now. Your listing already exists, so do NOT tap &quot;Add a business&quot; — that creates a duplicate."
+         data-ta="Google Maps அல்லது google.com-ல் உங்கள் கடையின் பெயரையும் நகரத்தையும் search செய்யவும் — Saaras coffee house Ramanathapuram. Listing-ஐத் திறந்து Claim this business என்பதைத் தட்டி, பிறகு Manage now என்பதைத் தட்டவும். Listing ஏற்கனவே இருப்பதால் Add a business என்பதைத் தட்ட வேண்டாம் — அது duplicate-ஐ உருவாக்கும்.">
+        On Google Maps (or google.com), search the shop name + city — <b>&quot;Saaras coffee house Ramanathapuram&quot;</b>. Open the listing and tap <b>Claim this business</b> → <b>Manage now</b>. Your listing already exists, so do NOT tap &quot;Add a business&quot; — that creates a duplicate.</p>
+    </div>
+
+    <div class="cstep rv">
+      <div class="cn">STEP C</div>
+      <h3 data-en="Google chooses your verification" data-ta="Google உங்களுக்கு verification கொடுக்கும்">Google chooses your verification</h3>
+      <p data-en="After you start, Google shows whichever verification it offers — usually video, sometimes phone or text (a code sent to the number on the listing) or email (only if it matches your website domain). Methods are auto-determined and can't be changed; sometimes more than one is required."
+         data-ta="நீங்கள் தொடங்கியதும், Google எந்த சரிபார்ப்பு முறையை வழங்குகிறதோ அதை மட்டுமே காட்டும் — பொதுவாக video, சில நேரங்களில் phone/text அல்லது email. நீங்கள் முறையை மாற்ற முடியாது; சில நேரங்களில் ஒன்றுக்கு மேற்பட்டவை தேவைப்படலாம்.">
+        After you start, Google shows whichever verification it offers — usually <b>video</b>, sometimes <b>phone or text</b> (a code sent to the number on the listing) or <b>email</b> (only if it matches your website domain). Methods are auto-determined and can't be changed; sometimes more than one is required.
+      </p>
+      <ul>
+        <li><b>Video</b> — film your shop on your phone (most common now, recommended by Google)</li>
+        <li><b>Phone / text</b> — Google calls or texts a code to your business number</li>
+        <li><b>Email</b> — only if your website domain matches the email</li>
+      </ul>
+    </div>
+    <div class="cstep wide rv">
+      <div class="cn">STEP D · MOST COMMON — VIDEO VERIFICATION</div>
+      <h3 data-en="The 1–2 minute shop video" data-ta="1–2 நிமிஷ shop video">The 1–2 minute shop video</h3>
+      <p data-en="Record on your phone, live, in ONE continuous take, then upload straight from the Business Profile app — Google does not accept pre-recorded or edited video. Minimum 30 seconds; aim for 1–2 minutes."
+         data-ta="உங்கள் phone-ல் live-ஆ, ஒரே continuous take-ஆ record செய்து, Business Profile app-லிருந்தே upload செய்யவும் — pre-recorded அல்லது edited video-ஐ Google ஏற்காது. குறைந்தது 30 seconds; 1–2 நிமிஷம் aim பண்ணுங்க.">
+        Record on your phone, <b>live, in ONE continuous take</b>, then upload straight from the Business Profile — Google does not accept pre-recorded or edited video. Minimum 30 seconds; aim for 1–2 minutes.
+      </p>
+      <div class="shotcard">
+        <h4 data-en="📋 Video shot list — print this" data-ta="📋 Video shot list —.print பண்ணுங்க">📋 Video shot list — print this</h4>
+        <ol>
+          <li><b>Outside first:</b> street name / building number, your signboard with the shop name clearly visible (must match the profile name), neighbouring shops for context.</li>
+          <li><b>Walk inside:</b> the storefront, seating, counter — show it's a real working coffee shop.</li>
+          <li><b>Proof of management:</b> something only staff can access — cash drawer, coffee equipment, grinder, menu board.</li>
+          <li><b>A drink being made:</b> filter coffee pour or chai — proves you serve what the listing claims.</li>
+          <li><b>Rules:</b> no other people's faces, no private info (no IDs, bills with personal details, bank details). Daylight, steady hands, one take.</li>
+        </ol>
+        <div class="printrow no-print">
+          <button class="mini-btn" onclick="window.print()">🖨️ Print this card</button>
+          <button class="mini-btn ghost" onclick="window.print()">Save as PDF</button>
+        </div>
+      </div>
+      <p class="note-src" style="margin-top:10px">Per Google: the video must be unedited, unique, complete, ≥30 seconds, recorded and uploaded live from a mobile device. It must show location (street signs, nearby businesses), proof the business exists (signage matching the profile name), and proof of management (staff-only access). Review can take up to 5 business days.</p>
+    </div>
+
+    <div class="cstep rv">
+      <div class="cn">STEP E</div>
+      <h3 data-en="If the video is rejected" data-ta="Video reject ஆாुन்னா">If the video is rejected</h3>
+      <p data-en="Tap Review issues on the verification screen — Google lists exactly what's missing, for example business name not visible on storefront, no nearby area shown, or missing proof of authorization. Re-record including everything from the first video PLUS the missing pieces, then upload again."
+         data-ta="சரிபார்ப்பு திரையில் Review issues என்பதைத் தட்டவும் — Google சரியாக என்ன missing என்பதை பட்டியலிடும், எடுத்துக்காட்டாக storefront-ல் business பெயர் தெரியவில்லை, அருகில் area தெரியவில்லை, அல்லது authorization-க்கான ஆதாரம் இல்லை. முதல் video-ல் இருந்த அனைத்தையும் + missing பகுதிகளையும் சேர்த்து மீண்டும் record செய்து upload செய்யவும்.">
+        Tap <b>Review issues</b> on the verification screen — Google lists exactly what's missing (e.g. &quot;business name not visible on storefront&quot;, &quot;no nearby area shown&quot;, &quot;missing proof of authorization&quot;). Re-record including everything from the first video PLUS the missing pieces, then upload again.</p>
+    </div>
+
+    <div class="cstep rv">
+      <div class="cn">STEP F</div>
+      <h3 data-en="If someone else already owns it" data-ta="வேற யாரோ already own பண்ணி irundha">If someone else already owns it</h3>
+      <p data-en="On the listing, tap Manage now to request ownership — Google notifies the current owner. If it was claimed by an old employee or an agency, you can also ask Google support to release it once you prove you own the business. Either way, we handle this with you — don't panic, it's common."
+         data-ta="Listing-ல் Manage now என்பதைத் தட்டி உரிமை கோரவும் — தற்போதைய உரிமையாளருக்கு Google அறிவிப்பு அனுப்புகிறது. பழைய employee அல்லது agency இதை owns பண்ணி இருந்தால், நீங்கள் business-own-ஐ நிரூபித்தவுடன் Google support-ஐ அணுகலாம். எப்படியாயினும், இந்த விவகாரத்தில் நாங்கள் உங்களுடன் இருக்கிறோம் — கவலைப்பட வேண்டாம், இது பொதுவானது.">
+        On the listing, tap <b>Manage now</b> to request ownership — Google notifies the current owner. If it was claimed by an old employee or an agency, you can also ask Google support to release it once you prove you own the business. Either way, we handle this with you — don't panic, it's common.</p>
+    </div>
+
+    <div class="cstep rv">
+      <div class="cn">STEP G</div>
+      <h3 data-en="After approval — add a manager, not your password" data-ta="Approval-க்குப் பின் — manager சேர்க்குங்க">After approval — add a manager, not your password</h3>
+      <p data-en="Once verified, go to Business Profile settings, then Managers, and add [my name] as a manager. You keep full ownership; we can edit everything without ever seeing your password."
+         data-ta="சரிபார்ப்பு முடிந்ததும், Business Profile settings க்குச் சென்று Managers என்பதைத் திறந்து [my name] என்பதை manager ஆகச் சேர்க்கவும். நீங்கள் முழு உரிமையாளராகவே இருப்பீர்கள்; உங்கள் கடவுச்சொல்லைப் பார்க்காமல் நாங்கள் அனைத்தையும் திருத்த முடியும்.">
+        Once verified, go to Business Profile settings → <b>Managers</b> and add <b>[my name]</b> as a manager. You keep full ownership; we can edit everything without ever seeing your password.</p>
+    </div>
+
+    <div class="cstep rv">
+      <div class="cn">STEP H</div>
+      <h3 data-en="What to keep ready" data-ta="Ready-ஆ வைக்க வேண்டியவை">What to keep ready</h3>
+      <ul>
+        <li>Phone / WhatsApp number for the shop</li>
+        <li>Correct name spelling — match the signboard (Saaras vs Saras)</li>
+        <li>Opening hours (daily 6:15 AM – 9:30 PM)</li>
+        <li>5–8 menu items with real prices</li>
+        <li>Your Google account login (Step A)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mistakes rv">
+    <h3 data-en="⚠️ Mistakes to avoid" data-ta="⚠️ தவிர்க்க வேண்டிய தவறுகள்">⚠️ Mistakes to avoid</h3>
+    <ul>
+      <li>Creating a duplicate listing instead of claiming the existing one</li>
+      <li>Using an employee's personal Google account — the profile should belong to the owner</li>
+      <li>Pre-recording or editing the verification video — it must be one live take</li>
+      <li>Filming other people's faces or private documents in the video</li>
+      <li>Adding keywords to the business name (e.g. "Saaras Best Coffee") — Google can suspend for this</li>
+      <li>Sharing your Google password — add us as a Manager instead</li>
+    </ul>
+  </div>
+
+  <div class="card rv" style="margin-top:14px;text-align:center">
+    <p style="font-size:14px;margin-bottom:12px" data-en="Stuck at any step? We sit with you through the whole claim — it takes about 20 minutes." data-ta="எந்த step-ல நின்றுட்டானு? நாங்கள் உங்களுடன் இருக்கிறோம் — சுமார் 20 நிமிஷம்.">Stuck at any step? We sit with you through the whole claim — it takes about 20 minutes.</p>
+    <a class="wa-btn" id="waBtn2" href="#" style="margin-top:0">💬 Message me on WhatsApp</a>
+  </div>
+</section>
+
+<div class="vs"><small data-en="THE SETUP PLAN" data-ta="SETUP plan">THE SETUP PLAN</small></div>
+
+<!-- ================= 6. SETUP PLAN ================= -->
+<section id="s6">
+  <div class="eyebrow rv" data-en="06 · The setup plan" data-ta="06 · Setup plan">06 · The setup plan</div>
+  <h2 class="rv d1" data-en="5 steps after you own it" data-ta="நீங்கள் உரிமை பெற்ற பிறகு 5 படிகள்">5 steps after you own it</h2>
 
   <div class="steps stagger">
-    <div><span class="t">Step 1 · 20 minutes of your time</span><b>Claim &amp; verify.</b> You sign in to business.google.com with your Google account. We guide you to claim the existing listing (we never create a duplicate), then a 1–2 minute continuous phone video: signboard outside → walk inside → a drink being made. That's the whole verification.</div>
-    <div><span class="t">Step 2 · Same day</span><b>Fill every field.</b> Phone, WhatsApp, website, categories (Coffee shop + Tea house + Café), attributes, hours, price range, and the keyword-rich description — English + Tamil.</div>
-    <div><span class="t">Step 3 · Week 1</span><b>Menu &amp; the 15-shot photo list.</b> You give us real menu prices; we write every product. You shoot our shot list on your phone — storefront, pour shot, signature combo, interior — we upload 3–5 per week.</div>
-    <div><span class="t">Step 4 · Week 2</span><b>Posts + Q&amp;A + the review reply.</b> First 6 posts written in your voice. 8 common questions seeded and answered. A calm, professional reply goes under the unanswered 1★ review within 24 hours.</div>
-    <div><span class="t">Step 5 · Week 3–4</span><b>Review engine + website.</b> Review link + printable QR counter card + WhatsApp template for happy customers. A simple one-page website matching your profile — tap-to-call, WhatsApp, directions.</div>
+    <div><span class="t">Step 1 · Same day</span><b>Fill every field.</b> Phone, WhatsApp, website, categories (Coffee shop + Tea house + Café), attributes, hours, price range, and the keyword-rich description — English + Tamil.</div>
+    <div><span class="t">Step 2 · Week 1</span><b>Menu &amp; the 15-shot photo list.</b> You give us real menu prices; we write every product. You shoot our shot list on your phone — storefront, pour shot, signature combo, interior — we upload 3–5 per week.</div>
+    <div><span class="t">Step 3 · Week 2</span><b>Posts + Q&amp;A + the review reply.</b> First 6 posts written in your voice. 8 common questions seeded and answered. A calm, professional reply goes under the unanswered 1★ review within 24 hours.</div>
+    <div><span class="t">Step 4 · Week 3–4</span><b>Review engine + website.</b> Review link + printable QR counter card + WhatsApp template for happy customers. A simple one-page website matching your profile — tap-to-call, WhatsApp, directions.</div>
+    <div><span class="t">Step 5 · Ongoing</span><b>Monthly tune-up.</b> Seasonal posts, festival hours, menu updates, and a monthly report on searches, calls and direction requests.</div>
   </div>
 
   <div class="weekly rv"><b>10 minutes a week.</b> Approve a post, glance at review replies, snap a few phone photos. Everything else — writing, replying, uploading, monthly report — is on us.</div>
 </section>
 
-<!-- ================= 6. OFFER ================= -->
-<section style="padding-bottom:10px">
+<!-- ================= 7. OFFER ================= -->
+<section id="s7" style="padding-bottom:10px">
   <div class="offer rv">
     <div class="eyebrow" style="color:var(--gold)" data-en="The offer" data-ta="Offer">The offer</div>
     <h2 data-en="Free setup. Then we manage it." data-ta="Free setup. பிறகு நாம manage பண்ணுவோம்">Free setup. Then we manage it.</h2>
-    <p data-en="We claim &amp; verify your profile, fill every field, write your posts and review replies, build your menu and photo plan — at no cost. If you like the result, monthly management keeps it growing."
-       data-ta="நாம உங்க profile-ஐ claim பண்ணி, எல்லா field-ஐயும் fill பண்ணி, posts + replies write பண்ணுவோம் — free. Result பிடிச்சா monthly-ஆ manage பண்ணுவோம்.">We claim &amp; verify your profile, fill every field, write your posts and review replies, build your menu and photo plan — at no cost. If you like the result, monthly management keeps it growing.</p>
+    <p data-en="We sit with you through the claim and verification, fill every field, write your posts and review replies, build your menu and photo plan — at no cost. If you like the result, monthly management keeps it growing."
+       data-ta="நாம உங்க claim + verification-ஐ உங்களுடன் login ஆக pathi-la support பண்ணி, எல்லா field-ஐயும் fill பண்ணி, posts + replies write பண்ணுவோம் — free. Result பிடிச்சா monthly-ஆ manage பண்ணுவோம்.">We sit with you through the claim and verification, fill every field, write your posts and review replies, build your menu and photo plan — at no cost. If you like the result, monthly management keeps it growing.</p>
     <div class="price" data-cfg="price">₹ [PRICE]</div>
     <div class="price" style="font-size:15px;margin-top:-8px"><small data-en="/month after free setup" data-ta="/month free setup-க்குப் பின்">/month after free setup</small></div>
     <a class="wa-btn" id="waBtn" href="#" data-en="💬 WhatsApp us to start — free setup" data-ta="💬 WhatsApp பண்ணுங்க — free setup">💬 WhatsApp us to start — free setup</a>
@@ -463,6 +675,12 @@ table.cmp thead th.yours{background:var(--good)}
 
 <p class="foot">Prepared for <span data-cfg="biz">Saaras Coffee House</span> · T Nagar, Ramanathapuram, Coimbatore<br>Local ranking basics per Google's own help page: local results are based primarily on relevance, distance and prominence.</p>
 
+</div><!-- /wrap -->
+
+<!-- sticky bottom bar (mobile only) -->
+<div class="bottombar">
+  <a class="call" id="callBtn" href="#">📞 Call</a>
+  <a class="wa2" id="waBtn3" href="#">💬 WhatsApp</a>
 </div>
 
 <script>
@@ -471,35 +689,47 @@ table.cmp thead th.yours{background:var(--good)}
    ================================================================ */
 const CFG = {
   biz:        "Saaras Coffee House",   // confirmed signboard spelling (Saras or Saaras)
-  listedAs:   "Saaras coffee house",  // how Google currently spells the listing
+  listedAs:   "Saaras coffee house",   // how Google currently spells the listing
   phone:      "+91 XXXXX XXXXX",       // TODO: owner's phone/WhatsApp — PLACEHOLDER
   whatsapp:   "91XXXXXXXXXX",          // TODO: Gokul's WhatsApp number — PLACEHOLDER
   waText:     "Hi! I saw the Saaras Coffee House Google profile plan — let's set it up.",
-  price:      "₹ [PRICE]",             // TODO: monthly price placeholder
+  myname:     "Gokul",                  // TODO: name to add as Manager after verification
+  price:      "₹ [PRICE]",              // TODO: monthly price placeholder
   menuPrices: "example"                // menu prices stay ₹__ until owner confirms
 };
 /* ================================================================ */
 
-// fill config placeholders
 document.querySelectorAll("[data-cfg]").forEach(el=>{
   const k = el.getAttribute("data-cfg");
   if (CFG[k] !== undefined) el.textContent = CFG[k];
 });
-// whatsapp CTA
-const wa = document.getElementById("waBtn");
-if (wa) wa.href = "https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent(CFG.waText);
+const waURL = "https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent(CFG.waText);
+["waBtn","waBtn2","waBtn3"].forEach(id=>{const el=document.getElementById(id); if(el) el.href=waURL;});
+const callBtn=document.getElementById("callBtn");
+if(callBtn) callBtn.href="tel:"+CFG.phone.replace(/[^+\d]/g,"");
 
-// language toggle
-const btn = document.getElementById("langBtn");
-btn.addEventListener("click", ()=> document.documentElement.classList.toggle("ta"));
-
-// scroll reveal — same mechanics as luvias.in (IO, threshold .15, -10% bottom margin)
-const io = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+document.getElementById("langBtn").addEventListener("click",()=>{
+  const ta=document.documentElement.classList.toggle("ta");
+  document.querySelectorAll("[data-en][data-ta]").forEach(el=>{
+    el.textContent = ta ? el.dataset.ta : el.dataset.en;
   });
-},{ rootMargin:"0px 0px -10% 0px", threshold:.15 });
-document.querySelectorAll(".rv, .stagger").forEach(el=> io.observe(el));
+});
+
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+},{rootMargin:"0px 0px -10% 0px",threshold:.15});
+document.querySelectorAll(".rv,.stagger").forEach(el=>io.observe(el));
+
+/* side nav scroll-spy (desktop only, hidden on mobile) */
+const spyLinks=[...document.querySelectorAll(".sidenav nav a")];
+if(spyLinks.length){
+  const spy=new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){
+      spyLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));
+    }});
+  },{rootMargin:"-35% 0px -55% 0px"});
+  ["s1","s2","s2b","s3","s4","s5","s6","s7"].forEach(id=>{const el=document.getElementById(id); if(el) spy.observe(el);});
+}
 </script>
 </body>
 </html>
